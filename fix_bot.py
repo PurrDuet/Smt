@@ -80,6 +80,26 @@ def write_sources_file(path: str, sources):
         f.write("\n".join(header + list(sources)) + "\n")
 
 
+def read_extras(path: str):
+    """读取额外收录的成品清单（extras.json）：不在 sources.txt 里、但已转换好的模块。
+
+    这些成品的源文件由人工维护（或一次性恢复），不在本轮 sources.txt 的处理结果里，
+    清理时必须保留，否则每次运行都会把它们删掉（B4 死链的根因）。
+    """
+    if not path or not os.path.exists(path):
+        return []
+    try:
+        data = json.load(open(path, encoding="utf-8"))
+    except Exception:  # noqa: BLE001
+        return []
+    return data if isinstance(data, list) else []
+
+
+def extra_fixed_names(extras):
+    """extras 条目对应的成品文件名集合，如 taobao-xingjiu -> taobao-xingjiu.fixed.sgmodule"""
+    return {"%s.fixed.sgmodule" % x.get("slug") for x in (extras or []) if x.get("slug")}
+
+
 def source_to_name(src: str) -> str:
     if "://" not in src:
         base = src
@@ -204,6 +224,8 @@ def main():
     ap.add_argument("inputs", nargs="*", help="本次新增来源（命令行直接给出）")
     ap.add_argument("--out", default="fixed", help="成品输出目录")
     ap.add_argument("--base-url", default="", help="成品对外链接前缀（如 raw.githubusercontent.com/.../main）")
+    ap.add_argument("--extras", default="extras.json",
+                    help="额外收录的成品清单（不在 sources.txt 里，但要保留在 fixed/）")
     ap.add_argument("--comment-out", default=None, help="结果 Markdown 输出文件")
     args = ap.parse_args()
 
@@ -225,6 +247,7 @@ def main():
     now = datetime.datetime.now().strftime("%Y-%m-%d %H:%M")
     results = []
     used_names = {}
+    extras = read_extras(args.extras)
     if not args.base_url:
         args.base_url = "."
     os.makedirs(args.out, exist_ok=True)
@@ -233,7 +256,17 @@ def main():
         n = used_names.get(base, 0)
         name = base if n == 0 else "%s-%d" % (base, n + 1)
         used_names[base] = n + 1
-        r = process_one(src, args.out, args.base_url, name)
+        # 单个模块处理异常不能中断整批（R1）：记为 FAIL 后继续下一个
+        try:
+            r = process_one(src, args.out, args.base_url, name)
+        except Exception as e:  # noqa: BLE001
+            r = {
+                "name": name, "source": src,
+                "url": src if "://" in src else SON_BASE % src,
+                "status": "FAIL", "changes": [],
+                "errors": ["处理异常（已跳过，继续处理下一个）: %s" % str(e)[:160]],
+                "warns": [], "path": "", "install_url": "",
+            }
         results.append(r)
         print("[%-5s] %s  <- %s" % (r["status"], r["name"], src))
         for c in r["changes"]:
@@ -241,8 +274,10 @@ def main():
         for e in r["errors"]:
             print("        err:", e)
 
-    # 清理已经不存在的成品（来源被删掉时），保留 needs-manual 让用户自己删
+    # 清理已经不存在的成品（来源被删掉时），保留 needs-manual 让用户自己删；
+    # extras.json 里收录的成品不在本轮结果里，也要保留（否则每轮都会被删掉）
     keep = {os.path.basename(r["path"]) for r in results if r["status"] != "FAIL"}
+    keep |= extra_fixed_names(extras)
     for fn in os.listdir(args.out):
         p = os.path.join(args.out, fn)
         if os.path.isfile(p) and fn.endswith(".sgmodule") and fn not in keep:
