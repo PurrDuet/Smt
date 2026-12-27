@@ -35,7 +35,7 @@ LOON_STRONG = [
     ("Loon元数据", r"#!loon_version"),
     ("Argument段", r"(?m)^\s*\[Argument\]"),
     ("Plugin段", r"(?m)^\s*\[Plugin\]"),
-    ("Loon脚本行", r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://"),
+    ("Loon脚本行", r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://.*script-path="),
     ("Loon数组参数", r'argument\s*=\s*"?\s*\[\s*\{'),
     ("Loon单花括号", r'argument\s*=\s*"[^"]*(?<!\{)\{[A-Za-z_\u4e00-\u9fff][^{}]*\}(?!\})'),
     ("Rewrite段", r"(?m)^\s*\[Rewrite\]"),

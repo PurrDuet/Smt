@@ -142,7 +142,10 @@ def check(text: str):
     # 1) 残留语法
     if re.search(r"(?m)^\s*\[(?:Argument|Plugin|Rewrite)\]\s*$", body):
         issues.append(Issue("ERROR", "LOON_SECTION", "存在 Loon 段名 [Argument]/[Plugin]/[Rewrite]，Surge 不支持"))
-    if re.search(r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://", body):
+    # 只认带 script-path= 的脚本行：Surge [Header Rewrite] 的合法行
+    #（http-response ^https://... header-add ...）也以 http-response + URL 开头，
+    # 旧正则会把它误判为 Loon 脚本行；Loon 脚本行一定带 script-path=
+    if re.search(r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://.*script-path=", body):
         issues.append(Issue("ERROR", "LOON_SCRIPT_LINE", "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."))
     if re.search(r"(?m)^\s*#!loon_version", text):
         issues.append(Issue("WARN", "LOON_META", "残留 Loon 元数据 #!loon_version"))
