@@ -3,6 +3,8 @@
 #!author = Maasea 
 #!homepage=https://whatshub.top
 #!icon = https://raw.githubusercontent.com/Koolson/Qure/master/IconSet/Color/YouTube.png
+#!arguments=启用调试模式:false,字幕翻译语言:off,屏蔽上传按钮:true,屏蔽选段按钮:true,歌词翻译语言:off,脚本执行引擎:
+#!arguments-desc=自动补声明的参数，默认值待人工确认
 
 [Rule]
 AND,((DOMAIN-SUFFIX,googlevideo.com), (PROTOCOL,UDP)),REJECT

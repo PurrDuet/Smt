@@ -1,6 +1,8 @@
 #!name=流媒体解锁检测
 #!desc=Netflix, Disney+, YouTube Unlock Detection
 #!category=深巷有喵的模块
+#!arguments=UPDATE_INTERVAL:60
+#!arguments-desc=自动补声明的参数，默认值待人工确认
 # 更新日期：2024.09.09
 # 版本：3.3
 

@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-27 22:47",
+ "checked_at": "2026-12-27 23:26",
  "total": 1868,
- "ok": 1815,
+ "ok": 1820,
  "modules": {
   "nodeseek-checkin": [
    "NodeSeek签到",
@@ -7504,23 +7504,25 @@
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {purifyComment}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {displayUpList}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRGG}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRRK}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRDRD}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRSCVPT}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRST}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRRR}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {HMPR}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRMST}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRCN}（Surge 不替换）"
+   "changes": [
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "{PRGG} -> {{{PRGG}}}（未声明参数，见自动补声明）",
+    "{PRRK} -> {{{PRRK}}}（未声明参数，见自动补声明）",
+    "{PRDRD} -> {{{PRDRD}}}（未声明参数，见自动补声明）",
+    "{PRSCVPT} -> {{{PRSCVPT}}}（未声明参数，见自动补声明）",
+    "{PRST} -> {{{PRST}}}（未声明参数，见自动补声明）",
+    "{PRRR} -> {{{PRRR}}}（未声明参数，见自动补声明）",
+    "{HMPR} -> {{{HMPR}}}（未声明参数，见自动补声明）",
+    "{PRMST} -> {{{PRMST}}}（未声明参数，见自动补声明）",
+    "{PRCN} -> {{{PRCN}}}（未声明参数，见自动补声明）",
+    "自动补声明参数 11 个（默认值待人工确认）: HMPR=60、PRCN=60、PRDRD=60、PRGG=60、PRMST=60、PRRK=60、PRRR=60、PRSCVPT=60、PRST=60、displayUpList=false、purifyComment=false"
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/blockads-2.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/blockads-2.fixed.sgmodule",
+   "path": "fixed/auto/blockads-2.fixed.sgmodule"
   },
   {
    "slug": "module-34",
@@ -7530,13 +7532,13 @@
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "使用了未声明的占位符: {{{per_filter_video}}}"
+   "changes": [
+    "自动补声明参数 1 个（默认值待人工确认）: per_filter_video=false"
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/module-34.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/module-34.fixed.sgmodule",
+   "path": "fixed/auto/module-34.fixed.sgmodule"
   },
   {
    "slug": "neteasecloudmusic",
@@ -7546,21 +7548,22 @@
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {PRGG}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRRK}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRDRD}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRSCVPT}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRST}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRRR}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {HMPR}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRMST}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {PRCN}（Surge 不替换）"
+   "changes": [
+    "{PRGG} -> {{{PRGG}}}（未声明参数，见自动补声明）",
+    "{PRRK} -> {{{PRRK}}}（未声明参数，见自动补声明）",
+    "{PRDRD} -> {{{PRDRD}}}（未声明参数，见自动补声明）",
+    "{PRSCVPT} -> {{{PRSCVPT}}}（未声明参数，见自动补声明）",
+    "{PRST} -> {{{PRST}}}（未声明参数，见自动补声明）",
+    "{PRRR} -> {{{PRRR}}}（未声明参数，见自动补声明）",
+    "{HMPR} -> {{{HMPR}}}（未声明参数，见自动补声明）",
+    "{PRMST} -> {{{PRMST}}}（未声明参数，见自动补声明）",
+    "{PRCN} -> {{{PRCN}}}（未声明参数，见自动补声明）",
+    "自动补声明参数 9 个（默认值待人工确认）: HMPR=60、PRCN=60、PRDRD=60、PRGG=60、PRMST=60、PRRK=60、PRRR=60、PRSCVPT=60、PRST=60"
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/neteasecloudmusic.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/neteasecloudmusic.fixed.sgmodule",
+   "path": "fixed/auto/neteasecloudmusic.fixed.sgmodule"
   },
   {
    "slug": "bilibili-4",
@@ -7570,14 +7573,16 @@
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {purifyComment}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {displayUpList}（Surge 不替换）"
+   "changes": [
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "自动补声明参数 2 个（默认值待人工确认）: displayUpList=false、purifyComment=false"
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/bilibili-4.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/bilibili-4.fixed.sgmodule",
+   "path": "fixed/auto/bilibili-4.fixed.sgmodule"
   },
   {
    "slug": "all-in-one-2-x",
@@ -7587,13 +7592,13 @@
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "使用了未声明的占位符: {{{displayUpList}}}, {{{logLevel}}}, {{{optimizeRequest}}}, {{{per_filter_video_thread}}}, {{{purifyComment}}}, {{{sponsorBlock}}}"
+   "changes": [
+    "自动补声明参数 6 个（默认值待人工确认）: displayUpList=false、logLevel=off、optimizeRequest=false、per_filter_video_thread=false、purifyComment=false、sponsorBlock="
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/all-in-one-2-x.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/all-in-one-2-x.fixed.sgmodule",
+   "path": "fixed/auto/all-in-one-2-x.fixed.sgmodule"
   },
   {
    "slug": "adblock4limbo",
@@ -7652,273 +7657,16 @@
     "PARAM_SINGLE_BRACE",
     "PARAM_UNDECLARED"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "使用了未声明的占位符: {{{displayUpList}}}, {{{logLevel}}}, {{{purifyComment}}}, {{{sponsorBlock}}}",
-    "残留 Loon 风格单花括号 {purifyComment}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {displayUpList}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/appremoveads.sgmodule"
-  },
-  {
-   "slug": "10086-tpl",
-   "name": "青海移动@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/10086-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/10086-tpl.sgmodule"
-  },
-  {
-   "slug": "tencent-tpl",
-   "name": "腾讯大王卡动态免流@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/tencent-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/tencent-tpl.sgmodule"
-  },
-  {
-   "slug": "cloud-tpl",
-   "name": "筋斗云@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/cloud-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/cloud-tpl.sgmodule"
-  },
-  {
-   "slug": "ptt",
-   "name": "PTT 跳過年齡驗證",
-   "author": "Black-Magic-Lab",
-   "source": "https://son.zhiaon.top/m/ptt.sgmodule",
-   "original_errors": [
-    "LOON_SCRIPT_LINE"
-   ],
    "changes": [
-    "Loon/QuanX -> Surge 结构转换"
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
+    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
+    "自动补声明参数 4 个（默认值待人工确认）: displayUpList=false、logLevel=off、purifyComment=false、sponsorBlock="
    ],
-   "status": "FAIL",
-   "errors": [
-    "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/ptt.sgmodule"
-  },
-  {
-   "slug": "unicom-tpl",
-   "name": "中国联通@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/unicom-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/unicom-tpl.sgmodule"
-  },
-  {
-   "slug": "bing-tpl",
-   "name": "必应@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/bing-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/bing-tpl.sgmodule"
-  },
-  {
-   "slug": "baiduwp-tpl",
-   "name": "百度网盘直链@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/baiduwp-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/baiduwp-tpl.sgmodule"
-  },
-  {
-   "slug": "telecom-tpl",
-   "name": "中国电信@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/telecom-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/telecom-tpl.sgmodule"
-  },
-  {
-   "slug": "sniff-tpl",
-   "name": "流媒体资源嗅探@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/sniff-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/sniff-tpl.sgmodule"
-  },
-  {
-   "slug": "pingan-tpl",
-   "name": "平安白云@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/pingan-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/pingan-tpl.sgmodule"
-  },
-  {
-   "slug": "demo-tpl",
-   "name": "开发示例@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/demo-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/demo-tpl.sgmodule"
-  },
-  {
-   "slug": "ktv-tpl",
-   "name": "KTV@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/ktv-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/ktv-tpl.sgmodule"
-  },
-  {
-   "slug": "threads-image-fix",
-   "name": "Threads 圖片修復",
-   "author": "Black-Magic-Lab",
-   "source": "https://son.zhiaon.top/m/threads-image-fix.sgmodule",
-   "original_errors": [
-    "LOON_SCRIPT_LINE"
-   ],
-   "changes": [
-    "Loon/QuanX -> Surge 结构转换"
-   ],
-   "status": "FAIL",
-   "errors": [
-    "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/threads-image-fix.sgmodule"
-  },
-  {
-   "slug": "wps-tpl",
-   "name": "WPS@${env}",
-   "author": "gsons",
-   "source": "https://son.zhiaon.top/m/wps-tpl.sgmodule",
-   "original_errors": [
-    "PARAM_SINGLE_BRACE"
-   ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "残留 Loon 风格单花括号 {baseUrl}（Surge 不替换）",
-    "残留 Loon 风格单花括号 {version}（Surge 不替换）"
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/wps-tpl.sgmodule"
-  },
-  {
-   "slug": "wechat-image-hotlink-fix",
-   "name": "微信图片外链修复",
-   "author": "bit-kitchen",
-   "source": "https://son.zhiaon.top/m/wechat-image-hotlink-fix.sgmodule",
-   "original_errors": [
-    "LOON_SCRIPT_LINE"
-   ],
-   "changes": [
-    "Loon/QuanX -> Surge 结构转换"
-   ],
-   "status": "FAIL",
-   "errors": [
-    "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/wechat-image-hotlink-fix.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/appremoveads.fixed.sgmodule",
+   "path": "fixed/auto/appremoveads.fixed.sgmodule"
   },
   {
    "slug": "local-dns-mapping",
@@ -7953,42 +7701,6 @@
    "path": "fixed/auto/generalsettings.fixed.sgmodule"
   },
   {
-   "slug": "harness-enhance",
-   "name": "Harness Enhance",
-   "author": "bit-kitchen",
-   "source": "https://son.zhiaon.top/m/harness-enhance.sgmodule",
-   "original_errors": [
-    "LOON_SCRIPT_LINE"
-   ],
-   "changes": [
-    "Loon/QuanX -> Surge 结构转换"
-   ],
-   "status": "FAIL",
-   "errors": [
-    "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/harness-enhance.sgmodule"
-  },
-  {
-   "slug": "imgur-direct-link",
-   "name": "Imgur Direct Link",
-   "author": "bit-kitchen",
-   "source": "https://son.zhiaon.top/m/imgur-direct-link.sgmodule",
-   "original_errors": [
-    "LOON_SCRIPT_LINE"
-   ],
-   "changes": [
-    "Loon/QuanX -> Surge 结构转换"
-   ],
-   "status": "FAIL",
-   "errors": [
-    "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."
-   ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/imgur-direct-link.sgmodule"
-  },
-  {
    "slug": "vidhub-user-agent",
    "name": "VidHub替换user-agent",
    "author": "anyehttp",
@@ -8013,13 +7725,13 @@
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "使用了未声明的占位符: {{{启用调试模式}}}, {{{字幕翻译语言}}}, {{{屏蔽上传按钮}}}, {{{屏蔽选段按钮}}}, {{{歌词翻译语言}}}, {{{脚本执行引擎}}}"
+   "changes": [
+    "自动补声明参数 6 个（默认值待人工确认）: 启用调试模式=false、字幕翻译语言=off、屏蔽上传按钮=true、屏蔽选段按钮=true、歌词翻译语言=off、脚本执行引擎="
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/youtubead.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/youtubead.fixed.sgmodule",
+   "path": "fixed/auto/youtubead.fixed.sgmodule"
   },
   {
    "slug": "interface-info-ncompact",
@@ -8046,13 +7758,13 @@
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
-   "changes": [],
-   "status": "FAIL",
-   "errors": [
-    "使用了未声明的占位符: {{{UPDATE_INTERVAL}}}"
+   "changes": [
+    "自动补声明参数 1 个（默认值待人工确认）: UPDATE_INTERVAL=60"
    ],
-   "install_url": "",
-   "path": "fixed/auto/needs-manual/stream-all.sgmodule"
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/stream-all.fixed.sgmodule",
+   "path": "fixed/auto/stream-all.fixed.sgmodule"
   },
   {
    "slug": "interface-info-normal",
