@@ -74,7 +74,11 @@ def sync_mods(index, mods_dir: str, meta_path: str, refresh: bool = False):
             return ("fetched", slug, sig)
         except Exception as e:  # noqa: BLE001
             if have:
-                return ("cached", slug, str(meta.get(slug) or sig))
+                # 有本地文件但下载失败：返回旧签名（没有旧签名就返回空串），
+                # 调用方只有 sig 非空才写 meta；否则下次还会重试，不会把新签名
+                # 写进 meta 造成永久脏缓存（之前是 meta.get(slug) or sig，
+                # 无旧 meta 时直接把新签名写进去，之后再也不重试）
+                return ("cached", slug, str(meta.get(slug) or ""))
             return ("err:" + str(e)[:60], slug, sig)
 
     stats = {"fetched": 0, "cached": 0, "err": 0}
@@ -86,7 +90,8 @@ def sync_mods(index, mods_dir: str, meta_path: str, refresh: bool = False):
                 errs.append((slug, kind[4:]))
             else:
                 stats[kind] += 1
-                meta[slug] = sig
+                if sig:
+                    meta[slug] = sig
     # 清掉已下线模块的元信息
     valid = {m["slug"] for m in index}
     meta = {k: v for k, v in meta.items() if k in valid}
@@ -207,6 +212,24 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None)
     }
 
 
+def _record_failed(m, text, out_dir, rel_out, problems, errors):
+    """run() 里单个模块体检/修复抛异常时：原文存入 needs-manual，记为 FAIL 条目。"""
+    slug = m["slug"]
+    rel = "needs-manual/%s.sgmodule" % slug
+    dst = os.path.join(out_dir, rel)
+    os.makedirs(os.path.dirname(dst), exist_ok=True)
+    with open(dst, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+    problems.append({
+        "slug": slug, "name": m.get("name") or slug, "author": author_of(m),
+        "source": "https://son.zhiaon.top/m/%s.sgmodule" % slug,
+        "original_errors": ["CHECK_ERROR"],
+        "changes": [],
+        "status": "FAIL", "errors": errors, "install_url": "",
+        "path": "%s/%s" % (rel_out, rel),
+    })
+
+
 def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     # GitHub runner 是 UTC；页面和 INDEX 面向北京时间，统一按 UTC+8 记录
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
@@ -230,13 +253,24 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         except FileNotFoundError:
             continue
         checked.add(slug)
-        issues = check(text)
-        errs = [i for i in issues if i.level == "ERROR"]
+        # 单个模块体检/修复异常不能中断整批：原文存入 needs-manual，记为 FAIL 后继续
+        try:
+            issues = check(text)
+            errs = [i for i in issues if i.level == "ERROR"]
+        except Exception as e:  # noqa: BLE001
+            _record_failed(m, text, out_dir, rel_out, problems,
+                           ["体检异常（已跳过）: %s" % str(e)[:120]])
+            continue
         if not errs:
             ok += 1
             continue
 
-        new_text, changes, _i0, issues1 = process(text)
+        try:
+            new_text, changes, _i0, issues1 = process(text)
+        except Exception as e:  # noqa: BLE001
+            _record_failed(m, text, out_dir, rel_out, problems,
+                           ["修复异常（已跳过）: %s" % str(e)[:120]])
+            continue
         left = [i.message for i in issues1 if i.level == "ERROR"]
         entry = {
             "slug": slug, "name": m.get("name") or slug, "author": author_of(m),
@@ -373,4 +407,6 @@ if __name__ == "__main__":
                 f.write(tb)
         except Exception:  # noqa: BLE001
             pass
-        # 退出码保持 0，让 Actions 仍能提交 _last_error.txt 供排查
+        # 退出码改为 1，让 Actions 标红；site-watch.yml 的提交步骤已加
+        # if: always()，_last_error.txt 仍能提交上去
+        sys.exit(1)

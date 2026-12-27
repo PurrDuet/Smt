@@ -35,7 +35,7 @@ LOON_STRONG = [
     ("Loon元数据", r"#!loon_version"),
     ("Argument段", r"(?m)^\s*\[Argument\]"),
     ("Plugin段", r"(?m)^\s*\[Plugin\]"),
-    ("Loon脚本行", r"(?m)^\s*(?:http-request|http-response)\s+https?://"),
+    ("Loon脚本行", r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://"),
     ("Loon数组参数", r'argument\s*=\s*"?\s*\[\s*\{'),
     ("Loon单花括号", r'argument\s*=\s*"[^"]*(?<!\{)\{[A-Za-z_\u4e00-\u9fff][^{}]*\}(?!\})'),
     ("Rewrite段", r"(?m)^\s*\[Rewrite\]"),
@@ -93,8 +93,13 @@ def fetch_mods(index, mods_dir: str, refresh: bool = False):
         if (not refresh) and os.path.exists(p) and os.path.getsize(p) > 0:
             return ("cached", m["slug"])
         try:
-            with open(p, "w", encoding="utf-8", newline="\n") as f:
-                f.write(http_get(m["rawUrl"]))
+            # 先下载到临时文件，成功后再替换；失败时不碰原缓存（之前是先截断文件再下载，
+            # 下载失败会毁掉本来好的缓存）
+            text = http_get(m["rawUrl"])
+            tmp = p + ".tmp"
+            with open(tmp, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+            os.replace(tmp, p)
             return ("ok", m["slug"])
         except Exception as e:  # noqa: BLE001
             return ("err:" + str(e)[:80], m["slug"])
@@ -131,19 +136,29 @@ def scan(index, mods_dir: str):
         except FileNotFoundError:
             continue
 
-        loon, qx = origin_trace(t)
-        if loon and qx:
-            kind = "both"
-        elif loon:
-            kind = "loon"
-        elif qx:
-            kind = "qx"
-        else:
-            kind = "none"
-        origins[kind] += 1
-        origin_by_author[kind][author] += 1
+        # 单个模块体检异常不能中断整批
+        try:
+            loon, qx = origin_trace(t)
+            if loon and qx:
+                kind = "both"
+            elif loon:
+                kind = "loon"
+            elif qx:
+                kind = "qx"
+            else:
+                kind = "none"
+            origins[kind] += 1
+            origin_by_author[kind][author] += 1
 
-        issues = check(t)
+            issues = check(t)
+        except Exception as e:  # noqa: BLE001
+            errors.append({
+                "slug": m["slug"], "name": m.get("name"), "author": author,
+                "updatedAt": m.get("updatedAt"), "errors": ["CHECK_ERROR"],
+                "messages": ["体检异常（已跳过）: %s" % str(e)[:120]],
+                "warns": [],
+            })
+            continue
         errs = [i for i in issues if i.level == "ERROR"]
         wrns = [i for i in issues if i.level == "WARN"]
         if any(i.code.startswith("PARAM_") for i in issues):
