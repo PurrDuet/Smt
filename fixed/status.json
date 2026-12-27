@@ -4,9 +4,10 @@
   "errors": [],
   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/applenewsbilingual.fixed.sgmodule",
   "path": "fixed/applenewsbilingual.fixed.sgmodule",
+  "review": [],
   "source": "applenewsbilingual",
   "status": "OK",
-  "updated_at": "2026-12-27 15:21"
+  "updated_at": "2026-12-27 15:24"
  },
  "interface-info-ncompact": {
   "changes": [
@@ -16,9 +17,10 @@
   "errors": [],
   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/interface-info-ncompact.fixed.sgmodule",
   "path": "fixed/interface-info-ncompact.fixed.sgmodule",
+  "review": [],
   "source": "interface-info-ncompact",
   "status": "FIXED",
-  "updated_at": "2026-12-27 15:21"
+  "updated_at": "2026-12-27 15:24"
  },
  "interface-info-normal": {
   "changes": [
@@ -28,18 +30,20 @@
   "errors": [],
   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/interface-info-normal.fixed.sgmodule",
   "path": "fixed/interface-info-normal.fixed.sgmodule",
+  "review": [],
   "source": "interface-info-normal",
   "status": "FIXED",
-  "updated_at": "2026-12-27 15:21"
+  "updated_at": "2026-12-27 15:24"
  },
  "taobao-2": {
   "changes": [],
   "errors": [],
   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/taobao-2.fixed.sgmodule",
   "path": "fixed/taobao-2.fixed.sgmodule",
+  "review": [],
   "source": "https://son.zhiaon.top/m/taobao-2.sgmodule",
   "status": "OK",
-  "updated_at": "2026-12-27 15:21"
+  "updated_at": "2026-12-27 15:24"
  },
  "vidhub-user-agent": {
   "changes": [
@@ -49,8 +53,9 @@
   "errors": [],
   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/vidhub-user-agent.fixed.sgmodule",
   "path": "fixed/vidhub-user-agent.fixed.sgmodule",
+  "review": [],
   "source": "vidhub-user-agent",
   "status": "FIXED",
-  "updated_at": "2026-12-27 15:21"
+  "updated_at": "2026-12-27 15:24"
  }
 }
