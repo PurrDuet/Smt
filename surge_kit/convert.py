@@ -86,8 +86,18 @@ def placeholder(k):
     return "{{{" + k + "}}}"
 
 
-# argument="..." 的统一匹配：双引号 / 单引号 / 不带引号三种写法都认，归一化为双引号
-_ARG_RE = re.compile(r'argument\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s,]+))')
+def quote_argument_value(body: str, was_double_quoted: bool) -> str:
+    """把 argument 的值包进双引号（B9 归一化）。原来就是双引号的直接包，里面的 \" 本来就是
+    转义好的；原来单引号 / 不带引号的，先把裸 " 转义成 \" 再包——否则 argument=key="{{{x}}}"
+    会变成 argument="key="{{{x}}}""，引号嵌套后解析出来的值就是空串。"""
+    if not was_double_quoted:
+        body = re.sub(r'(?<!\\)"', r'\\"', body)
+    return 'argument="%s"' % body
+
+
+# argument="..." 的统一匹配：双引号 / 单引号 / 不带引号三种写法都认，替换时保留原引号形式
+# 双引号分支认反斜杠转义（如 JSON 参数里的 \"），否则 argument="{\"k\": \"{x}\"}" 这类值会被截断
+_ARG_RE = re.compile(r'argument\s*=\s*(?:"((?:[^"\\]|\\.)*)"|\'([^\']*)\'|([^\s,]+))')
 
 
 def _split_arg_pairs(v, params):
@@ -242,10 +252,11 @@ def convert_surge_script_line(line, params):
     keys = []
 
     def repl(m):
-        val = next(g for g in m.groups() if g is not None)
+        groups = m.groups()
+        val = next(g for g in groups if g is not None)
         body, ks = convert_argument_value(val, params)
         keys.extend(ks)
-        return 'argument="' + body + '"'
+        return quote_argument_value(body, groups[0] is not None)
 
     new = _ARG_RE.sub(repl, line)
     return fix_percent_placeholders(new, params), keys

@@ -102,7 +102,7 @@ def declared_args(text: str):
 
 def arg_values(text: str):
     """提取所有 argument= 的值（兼容带引号与不带引号两种写法）"""
-    vals = re.findall(r'argument\s*=\s*"([^"]*)"', text)
+    vals = re.findall(r'argument\s*=\s*"((?:[^"\\]|\\.)*)"', text)
     for m in re.finditer(r'argument\s*=\s*([^\s,]+)', text):
         if not m.group(1).startswith('"'):
             vals.append(m.group(1))

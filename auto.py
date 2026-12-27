@@ -26,6 +26,9 @@ from surge_kit.verify import (DOH_HOSTS, _IPV4_RE, _IPV6_RE, check, declared_arg
 
 SON_BASE = "https://son.zhiaon.top/m/%s.sgmodule"
 _PLACEHOLDER = re.compile(r"\{\{\{[^{}]*\}\}\}")
+# 单花括号里像参数名的才算占位符（字母/中文/下划线开头，后跟字母数字下划线连字符）；
+# JSON {"a": 1}、正则量词 {2,3} 这类不算
+_PARAM_NAME_RE = re.compile(r"[A-Za-z_\u4e00-\u9fa5][A-Za-z0-9_\u4e00-\u9fa5-]*")
 
 
 def _unquote(s: str) -> str:
@@ -87,17 +90,25 @@ def repair_argument_value(value: str, defs):
         return m.group(0)
     v = re.sub(r"(?<!\{)\{\{\s*([^{}]+?)\s*\}\}(?!\})", dbl, v)
 
-    # 2) 残留单花括号 {key} -> {{{key}}}（仅当 key 已声明；跳过合法三花括号）
+    # 2) 残留单花括号 {key} -> {{{key}}}（跳过合法三花括号）。
+    # key 只要长得像参数名就转，不管有没有声明——未声明的后面由 declare_missing_args
+    # 自动补声明（规则 4）；只认参数名能避开 JSON {"a": 1}、正则量词 {2,3} 这类合法花括号。
+    # URL 里的 {key}（如 https://x.com/{id}）不动，那是服务端要的路径，不是参数。
     parts = re.split(r"(\{\{\{[^{}]*\}\}\})", v)
     for i, p in enumerate(parts):
         if _PLACEHOLDER.fullmatch(p or ""):
             continue
+
         def sgl(m):
             k = m.group(1).strip()
-            if k in D:
-                changes.append("{%s} -> {{{%s}}}" % (k, k))
-                return "{{{%s}}}" % k
-            return m.group(0)
+            if not _PARAM_NAME_RE.fullmatch(k):
+                return m.group(0)
+            before = parts[i][:m.start()]
+            if re.search(r"https?://[^\s&,]*$", before):
+                return m.group(0)
+            note = "" if k in D else "（未声明参数，见自动补声明）"
+            changes.append("{%s} -> {{{%s}}}%s" % (k, k, note))
+            return "{{{%s}}}" % k
         parts[i] = re.sub(r"(?<!\{)\{\s*([^{}]+?)\s*\}(?!\})", sgl, parts[i])
     v = "".join(parts)
 
@@ -150,18 +161,19 @@ def repair_argument_value(value: str, defs):
 
 def repair_params(text: str):
     defs = declared_args(text)
-    if not defs:
-        return text, []
     changes, updates = [], {}
 
     def repl(m):
-        val = next(g for g in m.groups() if g is not None)
+        groups = m.groups()
+        val = next(g for g in groups if g is not None)
         new_v, ch, upd = repair_argument_value(val, defs)
         changes.extend(ch)
         updates.update(upd)
-        return 'argument="%s"' % new_v
+        # 双引号归一化（B9），同时转义裸引号，避免 argument=key="{{{x}}}" 被包成嵌套引号
+        return to_surge.quote_argument_value(new_v, groups[0] is not None)
 
-    # 双引号 / 单引号 / 不带引号三种写法都认，统一归一化为双引号
+    # 双引号 / 单引号 / 不带引号三种写法都认；即使没有任何声明参数也要跑——
+    # 单花括号转三花括号（规则 3）不依赖声明，修完再由规则 4 自动补声明
     new_text = to_surge._ARG_RE.sub(repl, text)
     new_text = set_defaults(new_text, updates)
 
