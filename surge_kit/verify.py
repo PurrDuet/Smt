@@ -132,10 +132,30 @@ def host_ip_split(value: str):
 _NAME = r"[A-Za-z_\u4e00-\u9fff][A-Za-z0-9_\-\u4e00-\u9fff]*"
 
 
+def is_template(text: str) -> bool:
+    """判断是否为模板模块：名字含 ${env}，或名字以 -tpl 结尾且正文含模板变量。
+
+    模板模块的 ${baseUrl}/${version}/${env} 是实例化时才填的占位符，
+    不是转换残留——按常规体检会误判为 PARAM_SINGLE_BRACE。
+    """
+    m = re.search(r"(?m)^#!name\s*=\s*(.+)$", text)
+    name = (m.group(1) if m else "").strip()
+    if "${env}" in name:
+        return True
+    if name.endswith("-tpl") and ("${baseUrl}" in text or "${version}" in text
+                                  or "{baseUrl}" in text or "{version}" in text):
+        return True
+    return False
+
+
 # ---------------- 体检 ----------------
 
 def check(text: str):
     issues: list[Issue] = []
+    # 模板模块不参与常规体检：占位符是设计如此，不是残留
+    if is_template(text):
+        return [Issue("WARN", "TEMPLATE",
+                      "模板模块（含 ${env}/${baseUrl}/${version} 占位符，需实例化后使用），跳过常规体检")]
     # 去掉注释行做语法检查（#! 元数据另行解析）
     body = "\n".join(ln for ln in text.splitlines() if not ln.lstrip().startswith("#"))
 

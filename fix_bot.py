@@ -126,12 +126,18 @@ def process_one(src: str, out_dir: str, base_url: str, name: str) -> dict:
         res["errors"] = ["下载/读取失败: %s" % str(e)[:160]]
         return res
 
-    new_text, changes, _issues0, issues1 = process(text)
+    new_text, changes, _issues0, issues1, review = process(text)
     errs = [i.message for i in issues1 if i.level == "ERROR"]
     wrns = [i.message for i in issues1 if i.level == "WARN"]
     res["changes"] = list(changes)
     res["errors"] = errs
     res["warns"] = wrns
+    res["review"] = review
+
+    # 模板模块：不计入 FAIL，不写成品、不给安装链接（装了也用不了）
+    if any(i.code == "TEMPLATE" for i in issues1):
+        res["status"] = "OK"
+        return res
 
     out_base = os.path.basename(os.path.normpath(out_dir)) or "fixed"
     if errs:
@@ -210,6 +216,7 @@ def update_status(json_path: str, results):
         data[r["name"]] = {
             "source": r["source"], "status": r["status"], "changes": r["changes"],
             "errors": r["errors"], "install_url": r["install_url"], "path": r["path"],
+            "review": r.get("review") or [],
             "updated_at": now,
         }
     with open(json_path, "w", encoding="utf-8", newline="\n") as f:

@@ -124,12 +124,13 @@ def load_extras(path: str):
     return data if isinstance(data, list) else []
 
 
-def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None):
+def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None, templates=None):
     """给安装页用的全量模块目录：名称/作者/分类/标签/描述 + 体检状态。"""
     prob = {e["slug"]: e for e in problems}
+    tpl = set(templates or [])
     items = []
     cat_count = {}
-    fixed_n = fail_n = unknown_n = 0
+    fixed_n = fail_n = unknown_n = template_n = 0
     for m in index:
         slug = m.get("slug")
         if not slug:
@@ -154,6 +155,11 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None)
             item["status"] = "FAIL"
             item["errors"] = e.get("errors") or []
             fail_n += 1
+        elif slug in tpl:
+            # 模板模块：占位符是设计如此，不计入 FAIL；不给安装链接（装了也用不了）
+            item["status"] = "TEMPLATE"
+            item["note"] = "模板模块（含 ${env}/${baseUrl} 占位符），需实例化后使用"
+            template_n += 1
         elif checked is not None and slug not in checked:
             item["status"] = "UNKNOWN"
             unknown_n += 1
@@ -207,6 +213,7 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None)
         "fixed": fixed_n,
         "fail": fail_n,
         "unknown": unknown_n,
+        "templates": template_n,
         "categories": categories,
         "items": items,
     }
@@ -244,6 +251,8 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     ok = 0
     modules = {}
     checked = set()
+    templates = set()
+    review_by_slug = {}
     for m in index:
         slug = m["slug"]
         modules[slug] = [m.get("name") or slug, author_of(m)]
@@ -261,16 +270,23 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
             _record_failed(m, text, out_dir, rel_out, problems,
                            ["体检异常（已跳过）: %s" % str(e)[:120]])
             continue
+        # 模板模块：不计入问题，不进 needs-manual，不计入 ok（ok 只算真正能装的）；
+        # 只记入模板集合，由 build_catalog 单独统计
+        if any(i.code == "TEMPLATE" for i in issues):
+            templates.add(slug)
+            continue
         if not errs:
             ok += 1
             continue
 
         try:
-            new_text, changes, _i0, issues1 = process(text)
+            new_text, changes, _i0, issues1, review = process(text)
         except Exception as e:  # noqa: BLE001
             _record_failed(m, text, out_dir, rel_out, problems,
                            ["修复异常（已跳过）: %s" % str(e)[:120]])
             continue
+        if review:
+            review_by_slug[slug] = review
         left = [i.message for i in issues1 if i.level == "ERROR"]
         entry = {
             "slug": slug, "name": m.get("name") or slug, "author": author_of(m),
@@ -315,6 +331,7 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     L.append("")
     L.append("- 全站模块：**%d**　体检有 ERROR：**%d**（自动修复 **%d** · 需人工 **%d**）" % (
         len(index), len(problems), len(fixed), len(fail)))
+    L.append("- 模板模块：**%d**（含 ${env} 等占位符，需实例化后使用，不计入问题）" % len(templates))
     L.append("- **没出现在下面表格里的模块 = 体检通过**，直接安装站里的原链接即可。")
     L.append("- 出现过的模块若以后被作者修好，会自动从这里消失。")
     L.append("")
@@ -359,13 +376,14 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         json.dump({"checked_at": now, "total": len(index), "ok": ok,
                    "modules": modules, "problems": problems}, f, ensure_ascii=False, indent=1)
         f.write("\n")
-    catalog = build_catalog(now, index, problems, ok, checked, extras=extras)
+    catalog = build_catalog(now, index, problems, ok, checked, extras=extras, templates=templates)
     with open(os.path.join(out_dir, "catalog.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(catalog, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
     return {
         "total": len(index), "ok": ok, "problems": len(problems),
         "fixed": len(fixed), "fail": len(fail), "unknown": catalog["unknown"],
+        "templates": len(templates), "review": len(review_by_slug),
     }
 
 

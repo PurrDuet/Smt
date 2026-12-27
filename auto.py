@@ -320,9 +320,15 @@ def fix_doh_host_ipv6(text: str):
 
 
 def process(text: str):
-    """返回 (修复后的文本, 改动说明列表, 原始issues, 修复后issues)"""
+    """返回 (修复后的文本, 改动说明列表, 原始issues, 修复后issues, 复核条目列表)"""
     issues0 = check(text)
     changes = []
+    review = []
+
+    # 模板模块不参与常规体检：占位符是设计如此，直接返回（issues0 里只有 TEMPLATE WARN）
+    if any(i.code == "TEMPLATE" for i in issues0):
+        changes.append("模板模块（含 ${env}/${baseUrl} 占位符），跳过常规体检")
+        return text, changes, issues0, issues0, review
 
     # 有 Loon/QX 结构性残留时先跑通用转换
     if any(i.code in ("LOON_SECTION", "LOON_SCRIPT_LINE", "QX_SECTION", "QX_SCRIPT_ACTION") for i in issues0):
@@ -344,7 +350,7 @@ def process(text: str):
     changes.extend(ch)
 
     issues1 = check(text)
-    return text, changes, issues0, issues1
+    return text, changes, issues0, issues1, review
 
 
 def main():
@@ -386,7 +392,7 @@ def main():
 
         # 单个模块处理异常不能中断整批
         try:
-            new_text, changes, issues0, issues1 = process(text)
+            new_text, changes, issues0, issues1, review = process(text)
         except Exception as e:  # noqa: BLE001
             print("[SKIP] %s 处理异常: %s" % (src, e))
             any_fail = True
