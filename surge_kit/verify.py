@@ -15,6 +15,11 @@ import sys
 import urllib.request
 from dataclasses import dataclass, asdict
 
+try:
+    from surge_kit.convert import _split_arg_pairs
+except ImportError:  # 直接以脚本方式运行时（python surge_kit/verify.py）
+    from convert import _split_arg_pairs
+
 
 @dataclass
 class Issue:
@@ -86,8 +91,12 @@ def declared_args(text: str):
             else:
                 k, v = part, ""
             k = k.strip().strip("\"'")
+            # 默认值可能带引号（如含逗号时），剥掉引号才是真正的值
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
             if k:
-                out.append((k, v.strip()))
+                out.append((k, v))
     return out
 
 
@@ -133,7 +142,7 @@ def check(text: str):
     # 1) 残留语法
     if re.search(r"(?m)^\s*\[(?:Argument|Plugin|Rewrite)\]\s*$", body):
         issues.append(Issue("ERROR", "LOON_SECTION", "存在 Loon 段名 [Argument]/[Plugin]/[Rewrite]，Surge 不支持"))
-    if re.search(r"(?m)^\s*(?:http-request|http-response)\s+https?://", body):
+    if re.search(r"(?m)^\s*(?:http-request|http-response)\s+\^?https?://", body):
         issues.append(Issue("ERROR", "LOON_SCRIPT_LINE", "存在 Loon 脚本行写法（http-request/response 开头），应改为 name = type=..."))
     if re.search(r"(?m)^\s*#!loon_version", text):
         issues.append(Issue("WARN", "LOON_META", "残留 Loon 元数据 #!loon_version"))
@@ -149,7 +158,12 @@ def check(text: str):
     # 3) 参数
     defs = declared_args(text)
     D = {k for k, _ in defs}
-    used = set(x.strip() for x in re.findall(r"\{\{\{\s*([^{}]+?)\s*\}\}\}", body))
+    # used 从全文提取（去掉 #!arguments 声明行本身）：注释/说明里提到的参数也算被引用，
+    # 否则会被误报 PARAM_UNUSED
+    full_no_args = "\n".join(
+        ln for ln in text.splitlines()
+        if not re.match(r"^\s*#!arguments\s*=", ln))
+    used = set(x.strip() for x in re.findall(r"\{\{\{\s*([^{}]+?)\s*\}\}\}", full_no_args))
 
     undeclared = sorted(used - D)
     if undeclared:
@@ -170,7 +184,8 @@ def check(text: str):
             issues.append(Issue("ERROR", "PARAM_SINGLE_BRACE",
                                 "残留 Loon 风格单花括号 {%s}（Surge 不替换）" % m.group(1)))
 
-        for pair in v.split("&"):
+        # 只按已声明参数名切分，避免 URL 值里的查询串被切散后误报
+        for pair in _split_arg_pairs(v, D):
             mm = re.match(r"^([^=]+)=(.*)$", pair.strip())
             if not mm:
                 continue
@@ -178,6 +193,16 @@ def check(text: str):
             if k in D and "{{" not in val:
                 issues.append(Issue("ERROR", "PARAM_HARDCODED",
                                     "参数 %s 在 argument 里被写死为 %r，改参数不会生效" % (k, val)))
+
+    # 双/单花括号也可能出现在 Script 的 pattern=、Rule 行等位置，对全文再查一遍
+    #（与上面逐 argument 的检查去重后合并）
+    body_no_triple = re.sub(r"\{\{\{[^{}]*\}\}\}", "", body)
+    for m in re.finditer(r"(?<!\{)\{\{\s*(%s)\s*\}\}(?!\})" % _NAME, body_no_triple):
+        issues.append(Issue("ERROR", "PARAM_DOUBLE_BRACE",
+                            "占位符写成双花括号 {{%s}}，Surge 只认三花括号 {{{%s}}}" % (m.group(1), m.group(1))))
+    for m in re.finditer(r"(?<!\{)\{\s*(%s)\s*\}(?!\})" % _NAME, body_no_triple):
+        issues.append(Issue("ERROR", "PARAM_SINGLE_BRACE",
+                            "残留 Loon 风格单花括号 {%s}（Surge 不替换）" % m.group(1)))
 
     # 4) [Script] 行格式
     _, secs = split_sections(text)

@@ -86,6 +86,34 @@ def placeholder(k):
     return "{{{" + k + "}}}"
 
 
+# argument="..." 的统一匹配：双引号 / 单引号 / 不带引号三种写法都认，归一化为双引号
+_ARG_RE = re.compile(r'argument\s*=\s*(?:"([^"]*)"|\'([^\']*)\'|([^\s,]+))')
+
+
+def _split_arg_pairs(v, params):
+    """按 & 切分 argument 值，但只在下一个片段以已声明参数名开头时切分。
+
+    直接 v.split("&") 会把 URL 值里的查询串（如 ?a=1&theme=dark）也切散，
+    切出来的片段可能与已声明参数的默认值撞名，被误改成占位符，破坏 URL。
+    无已声明参数时不切分、整段保留。
+    """
+    names = list(params or [])
+    if not names:
+        return [v] if v else []
+    pat = re.compile(r"&(?=(?:" + "|".join(re.escape(k) for k in names) + r")\s*=)")
+    return pat.split(v)
+
+
+def _quote_arg_default(v):
+    """默认值含逗号或空格时包双引号，否则重新解析会把一个参数切成多个幽灵参数"""
+    v = (v or "").strip()
+    if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+        return v
+    if "," in v or " " in v:
+        return '"%s"' % v
+    return v
+
+
 def convert_argument_value(val, params):
     """把 argument 的值统一转成 Surge 占位符形式。返回 (新值, 涉及key列表)"""
     val = (val or "").strip()
@@ -103,9 +131,9 @@ def convert_argument_value(val, params):
         body = "&".join(f"{k}={placeholder(k)}" for k in keys)
         return body, keys
 
-    # 2) key=value&key2=value2 形式
+    # 2) key=value&key2=value2 形式（只按已声明参数名切分，见 _split_arg_pairs）
     out = []
-    for p in val.split("&"):
+    for p in _split_arg_pairs(val, params):
         if "=" in p:
             k, _v = p.split("=", 1)
             k = k.strip()
@@ -115,8 +143,9 @@ def convert_argument_value(val, params):
                 continue
         out.append(p)
     body = "&".join(out)
-    # 3) 若声明了参数但 value 里没有对应 key（很少见），按声明顺序补上
-    if params and not keys:
+    # 3) 若声明了参数但 value 里没有对应 key：仅当原始值为空时才按声明合成；
+    # 否则保留原值（之前会丢弃原值，整段替换成全部已声明参数）
+    if params and not keys and not body.strip():
         keys = list(params.keys())
         body = "&".join(f"{k}={placeholder(k)}" for k in keys)
     return body, keys
@@ -158,8 +187,12 @@ def parse_surge_arguments(header):
             else:
                 k, v = part, ""
             k = k.strip()
+            # 默认值可能带引号（如含逗号时），剥掉引号才是真正的值
+            v = v.strip()
+            if len(v) >= 2 and v[0] == v[-1] and v[0] in "\"'":
+                v = v[1:-1]
             if k:
-                params[k] = v.strip()
+                params[k] = v
     return params
 
 
@@ -209,11 +242,12 @@ def convert_surge_script_line(line, params):
     keys = []
 
     def repl(m):
-        body, ks = convert_argument_value(m.group(1), params)
+        val = next(g for g in m.groups() if g is not None)
+        body, ks = convert_argument_value(val, params)
         keys.extend(ks)
         return 'argument="' + body + '"'
 
-    new = re.sub(r'argument="([^"]*)"', repl, line)
+    new = _ARG_RE.sub(repl, line)
     return fix_percent_placeholders(new, params), keys
 
 
@@ -244,8 +278,17 @@ def convert_loon_rewrite(lines):
             else:
                 unknown.append(s)
         elif action in ("header-replace", "header-add"):
-            if len(toks) >= 4:
-                header_rules.append(" ".join(["http-request", pattern] + toks[1:]))
+            if len(toks) >= 3:
+                # Loon 写法是 "Name: value"，冒号是分隔符不是名字的一部分；
+                # 直接拼回去会保留冒号，Surge 不认 "X-Foo:" 这种头名
+                rest = " ".join(toks[2:])
+                if ":" in rest:
+                    hname, hval = rest.split(":", 1)
+                    header_rules.append(
+                        f"http-request {pattern} {action} {hname.strip()} {hval.strip()}")
+                else:
+                    header_rules.append(
+                        f"http-request {pattern} {action} {rest.strip()}")
             else:
                 unknown.append(s)
         elif action in ("302", "307"):
@@ -288,7 +331,8 @@ def convert(text):
     for k in out_meta_keys:
         out_lines.append(f"#!{k} = {meta[k]}")
     if params:
-        out_lines.append("#!arguments=" + ",".join(f"{k}:{v}" for k, v in params.items()))
+        out_lines.append("#!arguments=" + ",".join(
+            f"{k}:{_quote_arg_default(v)}" for k, v in params.items()))
         if "arguments-desc" not in meta:
             out_lines.append("#!arguments-desc=默认 true=开启、false=关闭；可在 Surge 模块参数中逐项修改")
         report["params"] = list(params.keys())
@@ -316,6 +360,12 @@ def convert(text):
             if map_local:
                 out_lines.append("[Map Local]")
                 out_lines.extend(map_local)
+                out_lines.append("")
+            if unknown:
+                # 未识别的行不丢弃：原样保留为注释，人工确认后再处理
+                out_lines.append("# 以下 Loon Rewrite 行未识别，已原样保留为注释，需人工确认：")
+                for u in unknown:
+                    out_lines.append("# " + u)
                 out_lines.append("")
             continue
         if lname == "script":

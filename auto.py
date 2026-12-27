@@ -114,8 +114,9 @@ def repair_argument_value(value: str, defs):
                 changes.append("%s -> %s（默认值匹配参数名）" % (old, new))
 
     # 4) argument 里写死的 key=value -> key={{{key}}}
+    # 只按已声明参数名切分（见 convert._split_arg_pairs），避免 URL 值里的查询串被切散
     out_pairs = []
-    for pair in v.split("&"):
+    for pair in to_surge._split_arg_pairs(v, D):
         m = re.match(r"^([^=]+)=(.*)$", pair.strip())
         if not m:
             out_pairs.append(pair)
@@ -154,12 +155,14 @@ def repair_params(text: str):
     changes, updates = [], {}
 
     def repl(m):
-        new_v, ch, upd = repair_argument_value(m.group(1), defs)
+        val = next(g for g in m.groups() if g is not None)
+        new_v, ch, upd = repair_argument_value(val, defs)
         changes.extend(ch)
         updates.update(upd)
         return 'argument="%s"' % new_v
 
-    new_text = re.sub(r'argument\s*=\s*"([^"]*)"', repl, text)
+    # 双引号 / 单引号 / 不带引号三种写法都认，统一归一化为双引号
+    new_text = to_surge._ARG_RE.sub(repl, text)
     new_text = set_defaults(new_text, updates)
 
     # 占位符名字写成默认值（可能出现在 argument 之外，如 pattern=/hostname）-> 映射回声明键
@@ -178,16 +181,42 @@ def repair_params(text: str):
 
 
 _LOON_HDR = re.compile(
-    r"^(?P<pat>.+?)\s+url\s+(?P<dir>request|response)-header\b.*?"
-    r"\b(?:request|response)-header\s+\$\d+(?P<hdr>[A-Za-z0-9-]+):\s*(?P<val>.*?)\$\d+\s*$"
+    r"^(?P<pat>.+?)\s+url\s+(?P<dir>request|response)-header\b\s*(?P<rest>.*)$"
 )
+
+
+def _parse_loon_header_rest(rest: str):
+    """解析 url request-header/response-header 后面的部分，返回 (动作, 头名, 头值) 或 None。
+
+    接受的形式：$1 Name: value $2 / $1 Name: value / $1 Name: $2 / Name: value /
+    header-del Name / header-add Name: value / header-replace Name: value。
+    $N 是 Loon 的占位符标记，Surge 无法表达，剥离后值为空则保留空值。
+    """
+    s = re.sub(r"\$\d+", "", rest or "").strip()
+    if not s:
+        return None
+    m = re.match(r"(?i)(header-del|header-add|header-replace)\b\s*(.*)$", s)
+    if m:
+        action = m.group(1).lower()
+        target = m.group(2).strip()
+        if action == "header-del":
+            name = target.split(":")[0].strip()
+            return (action, name, "") if name else None
+        if ":" in target:
+            name, val = target.split(":", 1)
+            return (action, name.strip(), val.strip())
+        return (action, target, "") if target else None
+    if ":" in s:
+        name, val = s.split(":", 1)
+        return ("header-replace", name.strip(), val.strip())
+    return ("header-replace", s, "")
 
 
 def fix_loon_url_header(text: str):
     """把 [URL Rewrite] 里 Loon 的 url request-header/response-header 行搬到 [Header Rewrite]"""
     lines = text.splitlines()
     sec = None
-    out, moved, dropped = [], [], 0
+    out, moved, kept = [], [], 0
     for ln in lines:
         m = re.match(r"^\s*\[([^\]]+)\]\s*$", ln)
         if m:
@@ -197,20 +226,25 @@ def fix_loon_url_header(text: str):
         if sec == "url rewrite" and not ln.lstrip().startswith("#") and re.search(
                 r"(?i)\surl\s+(?:request|response)-header\b", ln):
             mm = _LOON_HDR.match(ln.strip())
-            if mm:
-                moved.append("http-%s %s header-replace %s %s" % (
-                    mm.group("dir"), mm.group("pat"), mm.group("hdr"), mm.group("val")))
+            parsed = _parse_loon_header_rest(mm.group("rest")) if mm else None
+            if parsed:
+                action, hname, hval = parsed
+                moved.append("http-%s %s %s %s%s" % (
+                    mm.group("dir"), mm.group("pat"), action, hname,
+                    (" " + hval) if hval else ""))
             else:
-                dropped += 1
+                # 匹配不上也不删除：原样保留为注释，人工确认后再处理
+                kept += 1
+                out.append("# [未识别，已原样保留，需人工确认] " + ln.strip())
             continue
         out.append(ln)
 
     changes = []
     if moved:
         changes.append("Loon url request-header/response-header -> Surge [Header Rewrite]（%d 条）" % len(moved))
-    if dropped:
-        changes.append("删除无法转换的 Loon 头部重写行（%d 条）" % dropped)
-    if not (moved or dropped):
+    if kept:
+        changes.append("无法转换的 Loon 头部重写行已原样保留为注释（%d 条）" % kept)
+    if not (moved or kept):
         return text, changes
 
     # 插入到 [Header Rewrite] 段末尾；没有该段就新建，放在 [Script]/[MITM] 之前
@@ -284,6 +318,8 @@ def process(text: str):
         if conv != text:
             text = conv
             changes.append("Loon/QuanX -> Surge 结构转换")
+        if _rep.get("unknown"):
+            changes.append("转换时未识别 %d 行，已原样保留为注释" % len(_rep["unknown"]))
 
     if any(i.code == "LOON_URL_HEADER" for i in issues0):
         text, ch = fix_loon_url_header(text)
@@ -336,7 +372,13 @@ def main():
             any_fail = True
             continue
 
-        new_text, changes, issues0, issues1 = process(text)
+        # 单个模块处理异常不能中断整批
+        try:
+            new_text, changes, issues0, issues1 = process(text)
+        except Exception as e:  # noqa: BLE001
+            print("[SKIP] %s 处理异常: %s" % (src, e))
+            any_fail = True
+            continue
         err0 = [i for i in issues0 if i.level == "ERROR"]
         err1 = [i for i in issues1 if i.level == "ERROR"]
         warn1 = [i for i in issues1 if i.level == "WARN"]
