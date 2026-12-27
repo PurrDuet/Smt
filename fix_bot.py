@@ -118,7 +118,7 @@ def process_one(src: str, out_dir: str, base_url: str, name: str) -> dict:
     url = src if "://" in src else SON_BASE % src
     res = {
         "name": name, "source": src, "url": url, "status": "FAIL",
-        "changes": [], "errors": [], "warns": [], "path": "", "install_url": "",
+        "changes": [], "errors": [], "warns": [], "review": [], "path": "", "install_url": "",
     }
     try:
         text = load_text(url)

@@ -372,6 +372,25 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         os.remove(err_file)
     with open(os.path.join(out_dir, "INDEX.md"), "w", encoding="utf-8", newline="\n") as f:
         f.write("\n".join(L) + "\n")
+    # 自动补声明的参数默认值复核清单（默认值是推断的，需人工确认）
+    review_path = os.path.join(out_dir, "review-args.md")
+    if review_by_slug:
+        RL = []
+        RL.append("# 自动补声明参数复核清单")
+        RL.append("")
+        RL.append("最近检查：%s　｜　下面参数的默认值是自动推断的，装之前请人工确认一遍；确认无误后可以删掉这一行所在的条目。" % now)
+        RL.append("")
+        RL.append("| 模块 | 参数 | 推断默认值 | 推断依据 |")
+        RL.append("|---|---|---|---|")
+        for slug in sorted(review_by_slug):
+            for r in review_by_slug[slug]:
+                RL.append("| `%s` | `%s` | `%s` | %s |" % (
+                    slug, r["name"], r["default"], esc(r["reason"])))
+        RL.append("")
+        with open(review_path, "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(RL) + "\n")
+    elif os.path.exists(review_path):
+        os.remove(review_path)
     with open(os.path.join(out_dir, "status.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"checked_at": now, "total": len(index), "ok": ok,
                    "modules": modules, "problems": problems}, f, ensure_ascii=False, indent=1)

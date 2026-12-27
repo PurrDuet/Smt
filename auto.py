@@ -192,6 +192,88 @@ def repair_params(text: str):
     return new_text, changes
 
 
+# 同名参数在仓库其他模块里的既定默认值（来源：blockads-2 的 #!arguments，2026-12-27 核对）。
+# 比盲猜启发式更可信；仍需人工复核（见 fixed/auto/review-args.md）。
+SIBLING_DEFAULTS = {
+    "屏蔽上传按钮": "true",
+    "屏蔽选段按钮": "true",
+    "字幕翻译语言": "off",
+    "启用调试模式": "false",
+    "logLevel": "off",
+    "sponsorBlock": "",
+}
+
+_BOOL_HINTS = ("启用", "屏蔽", "显示", "隐藏", "开启", "关闭", "过滤", "净化",
+               "display", "enable", "block", "hide", "show", "filter", "purify")
+
+
+def infer_arg_default(name: str):
+    """推断未声明占位符的默认值。返回 (默认值字符串, 推断依据)。
+    保守优先：宁可关掉、宁可小；实在推断不出的留空，交给人工复核。"""
+    if name in SIBLING_DEFAULTS:
+        return SIBLING_DEFAULTS[name], "同名参数在 blockads-2 中的声明"
+    if "翻译语言" in name or name.endswith("语言"):
+        return "off", "语言类参数，off=不翻译"
+    low = name.lower()
+    if any(h in name for h in _BOOL_HINTS) or any(h in low for h in _BOOL_HINTS):
+        return "false", "开关类参数名，默认关闭最安全"
+    if re.fullmatch(r"[A-Z][A-Z0-9_]*", name):
+        return "60", "全大写常量名，推断为数字（秒），取保守值 60"
+    if name == "脚本执行引擎":
+        return "", "无法推断有效值（脚本本身不读取该参数），留空待人工确认"
+    return "false", "无法推断类型，默认 false（关闭最安全），待人工确认"
+
+
+def add_arguments(text: str, new_params: dict) -> str:
+    """把新参数追加到 #!arguments；没有该行时在头部末尾新建一行。"""
+    from surge_kit.convert import _quote_arg_default
+    entries = ",".join("%s:%s" % (k, _quote_arg_default(v)) for k, v in new_params.items())
+    lines = text.splitlines()
+    for idx, ln in enumerate(lines):
+        m = re.match(r"^(\s*#!arguments\s*=\s*)(.+)$", ln)
+        if m:
+            lines[idx] = m.group(1) + m.group(2).rstrip() + "," + entries
+            return "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+    # 没有 #!arguments：插在最后一个 #! 头行之后
+    ins = 0
+    has_desc = False
+    for j, ln in enumerate(lines):
+        if re.match(r"^\s*#!arguments-desc\s*=", ln):
+            has_desc = True
+        if re.match(r"^\s*#![\w-]+\s*=", ln):
+            ins = j + 1
+        elif re.match(r"^\s*\[", ln):
+            break
+    new_lines = ["#!arguments=" + entries]
+    if not has_desc:
+        new_lines.append("#!arguments-desc=自动补声明的参数，默认值待人工确认")
+    lines[ins:ins] = new_lines
+    return "\n".join(lines) + ("\n" if text.endswith("\n") else "")
+
+
+def declare_missing_args(text: str):
+    """把 verify 报的未声明占位符自动补进 #!arguments。
+    返回 (新文本, 改动说明列表, 复核条目列表[{name, default, reason}])。"""
+    defs = declared_args(text)
+    D = {k for k, _ in defs}
+    full_no_args = "\n".join(
+        ln for ln in text.splitlines()
+        if not re.match(r"^\s*#!arguments\s*=", ln))
+    used = {x.strip() for x in re.findall(r"\{\{\{\s*([^{}]+?)\s*\}\}\}", full_no_args)}
+    missing = sorted(used - D)
+    if not missing:
+        return text, [], []
+    new_params, review = {}, []
+    for name in missing:
+        default, reason = infer_arg_default(name)
+        new_params[name] = default
+        review.append({"name": name, "default": default, "reason": reason})
+    text = add_arguments(text, new_params)
+    changes = ["自动补声明参数 %d 个（默认值待人工确认）: %s" % (
+        len(missing), "、".join("%s=%s" % (k, new_params[k]) for k in missing))]
+    return text, changes, review
+
+
 _LOON_HDR = re.compile(
     r"^(?P<pat>.+?)\s+url\s+(?P<dir>request|response)-header\b\s*(?P<rest>.*)$"
 )
@@ -349,6 +431,11 @@ def process(text: str):
     text, ch = repair_params(text)
     changes.extend(ch)
 
+    # 规则 4：未声明占位符自动补声明（默认值保守推断，待人工复核）
+    text, ch, rv = declare_missing_args(text)
+    changes.extend(ch)
+    review.extend(rv)
+
     issues1 = check(text)
     return text, changes, issues0, issues1, review
 
@@ -413,6 +500,10 @@ def main():
                 print("   -", c)
         else:
             print("自动修复: 无可自动修复项")
+        if review:
+            print("待人工复核的默认值（已自动补声明）:")
+            for r in review:
+                print("   - %s = %r（%s）" % (r["name"], r["default"], r["reason"]))
 
         if err1:
             print("复检: 仍有 %d 个 ERROR（需人工处理）:" % len(err1))
