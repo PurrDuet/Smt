@@ -189,7 +189,15 @@ def repair_params(text: str):
             if old in new_text:
                 new_text = new_text.replace(old, new)
                 changes.append("%s -> %s（默认值匹配参数名）" % (old, new))
-    return new_text, changes
+
+    # 同一条改动在多个 argument 里重复出现时只记一次
+    #（例如 bilibili 的 7 行脚本共用 33 个参数，不去重会列 231 条相同的说明）
+    seen, uniq = set(), []
+    for c in changes:
+        if c not in seen:
+            seen.add(c)
+            uniq.append(c)
+    return new_text, uniq
 
 
 # 同名参数在仓库其他模块里的既定默认值（来源：blockads-2 的 #!arguments，2026-12-27 核对）。
