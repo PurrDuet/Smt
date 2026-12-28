@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""每日全站自动体检 + 自动修复（GitHub Actions 定时跑，无需人工介入）。
+"""多源自动体检 + 自动修复（GitHub Actions 定时跑，无需人工介入）。
 
-- 拉取 son.zhiaon.top 的 modules.json，按 updatedAt 只下载新增/有变化的模块（其余用缓存）
+- 收录源见 sources.json：son.zhiaon.top + 若干 GitHub 仓库源
+- son 源按 updatedAt、GitHub 源按文件 blob sha 只下载新增/有变化的模块（其余用缓存）
 - 对全部模块做参数/语法体检：没问题的跳过；有 ERROR 的自动修复
 - 修复成功的写入 fixed/auto/<slug>.fixed.sgmodule；修不了的写入 fixed/auto/needs-manual/
 - 生成 fixed/auto/INDEX.md：所有"有问题的模块"清单 + 可直接安装的修复链接
@@ -10,7 +11,7 @@
 
 用法:
     python auto_site_fix.py --out fixed/auto --base-url https://raw.githubusercontent.com/PurrDuet/Smt/main
-    python auto_site_fix.py --index-file ../son_modules.json --mods-dir ../son_mods   # 离线测试
+    python auto_site_fix.py --index-file ../son_modules.json --mods-dir ../son_mods   # 离线测试（son 用本地索引）
 """
 from __future__ import annotations
 
@@ -23,11 +24,16 @@ import re
 import sys
 import traceback
 import urllib.request
+from urllib.parse import quote
 
 from auto import process
+from sources import (dedupe_entries, enrich_from_text, github_entries,
+                     github_token, list_github_modules, load_sources)
 from surge_kit.verify import check
 
 INDEX_URL = "https://son.zhiaon.top/data/modules.json"
+SON_RAW_URL = "https://son.zhiaon.top/m/%s.sgmodule"
+SOURCES_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sources.json")
 # son.zhiaon.top 在 Cloudflare 后面，对 curl/python 之类 UA 会返回 403；必须用浏览器 UA
 UA = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
@@ -49,6 +55,85 @@ def load_index(index_url: str, index_file: str | None):
     return json.loads(http_get(index_url))
 
 
+def son_entries(index):
+    """son 索引条目补全：站点 modules.json 已不再带 rawUrl 字段（实测 1869 条全无），
+    按站内固定格式补上；不补的话新增/更新的模块永远下载不到（之前是 KeyError 被吞掉，
+    静默走旧缓存，新模块一直 UNKNOWN）。
+
+    同时给每条打上 source/sig，供多源统一流程使用。"""
+    out = []
+    for m in index:
+        e = dict(m)
+        e["rawUrl"] = m.get("rawUrl") or SON_RAW_URL % m["slug"]
+        e["sig"] = str(m.get("updatedAt") or "")
+        e["source"] = "son"
+        e["source_label"] = "son.zhiaon.top"
+        out.append(e)
+    return out
+
+
+def load_all_indexes(son_index, sources_path: str):
+    """把各源的条目拼成一份统一 index（son 在前，去重时 son 优先做主条目）。
+
+    返回 (combined_index, source_errors, listed_sources)。
+    son 失败是致命的（由调用方抛异常）；单个 GitHub 源失败只记入
+    source_errors 并跳过该源，不中断整批。"""
+    configs = load_sources(sources_path)
+    token = github_token()
+    index = []
+    errors = []
+    listed = set()
+    index.extend(son_entries(son_index))
+    listed.add("son")
+    for cfg in configs:
+        if cfg.get("type") != "github-repo":
+            continue
+        sid = cfg["id"]
+        try:
+            items = list_github_modules(cfg, token)
+            index.extend(github_entries(cfg, items))
+            listed.add(sid)
+        except Exception as e:  # noqa: BLE001
+            errors.append({"source": sid, "error": str(e)[:200]})
+            print("源 %s 跳过: %s" % (sid, e))
+    # 全局 slug 唯一：同名冲突时后者加源后缀（正常情况下 namespaced slug 不会撞）
+    seen = set()
+    for e in index:
+        if e["slug"] in seen:
+            e["slug"] = "%s__%s" % (e["slug"], e.get("source") or "src")
+        seen.add(e["slug"])
+    return index, errors, listed
+
+
+def cache_path_for(mods_dir: str, m) -> str:
+    """按源隔离的缓存路径：cache/mods/<源>/<slug>.sgmodule。"""
+    return os.path.join(mods_dir, m.get("source") or "son", m["slug"] + ".sgmodule")
+
+
+def prune_cache(mods_dir: str, expected_paths, listed_sources):
+    """清掉旧缓存文件：顶层扁平文件（son 旧位置，已迁移到 cache/mods/son/），
+    以及本次成功列出过的源目录下、不在本次索引里的文件。
+    未成功列出的源不动（可能是该源这次失败，缓存留着下次用）。"""
+    removed = []
+    if not os.path.isdir(mods_dir):
+        return removed
+    for fn in os.listdir(mods_dir):
+        fp = os.path.join(mods_dir, fn)
+        if os.path.isfile(fp) and fn.endswith(".sgmodule") and fp not in expected_paths:
+            os.remove(fp)
+            removed.append(fp)
+    for sid in listed_sources:
+        d = os.path.join(mods_dir, sid)
+        if not os.path.isdir(d):
+            continue
+        for fn in os.listdir(d):
+            fp = os.path.join(d, fn)
+            if os.path.isfile(fp) and fn.endswith(".sgmodule") and fp not in expected_paths:
+                os.remove(fp)
+                removed.append(fp)
+    return removed
+
+
 def sync_mods(index, mods_dir: str, meta_path: str, refresh: bool = False):
     """只下载新增 / updatedAt 变化的模块，返回 (fetched, cached, errors)"""
     os.makedirs(mods_dir, exist_ok=True)
@@ -62,13 +147,14 @@ def sync_mods(index, mods_dir: str, meta_path: str, refresh: bool = False):
 
     def one(m):
         slug = m["slug"]
-        p = os.path.join(mods_dir, slug + ".sgmodule")
-        sig = str(m.get("updatedAt") or "")
+        p = cache_path_for(mods_dir, m)
+        sig = str(m.get("sig") or m.get("updatedAt") or "")
         have = os.path.exists(p) and os.path.getsize(p) > 0
         if not refresh and have and (slug not in meta or meta.get(slug) == sig):
             return ("cached", slug, sig)
         try:
             text = http_get(m["rawUrl"])
+            os.makedirs(os.path.dirname(p) or ".", exist_ok=True)
             with open(p, "w", encoding="utf-8", newline="\n") as f:
                 f.write(text)
             return ("fetched", slug, sig)
@@ -124,8 +210,12 @@ def load_extras(path: str):
     return data if isinstance(data, list) else []
 
 
-def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None, templates=None):
-    """给安装页用的全量模块目录：名称/作者/分类/标签/描述 + 体检状态。"""
+def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None, templates=None,
+                  source_stats=None):
+    """给安装页用的全量模块目录：名称/作者/分类/标签/描述 + 体检状态 + 来源。
+
+    每个条目带 source（来源 id 列表，去重后可能多个）和 raw_url（原模块直链，
+    前端用它做非 son 源的安装回退链接）。"""
     prob = {e["slug"]: e for e in problems}
     tpl = set(templates or [])
     items = []
@@ -144,6 +234,8 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None,
             "category": cat,
             "tags": tags,
             "desc": one_line(m.get("description"), 140),
+            "source": m.get("sources", [m.get("source", "son")]),
+            "raw_url": m.get("rawUrl") or "",
         }
         e = prob.get(slug)
         if e and e.get("status") == "FIXED":
@@ -187,6 +279,8 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None,
             "desc": one_line(x.get("desc"), 140),
             "status": status,
             "extra": True,
+            "source": ["extra"],
+            "raw_url": x.get("source_url") or "",
         }
         if status == "FIXED":
             item["install_url"] = x.get("install_url") or ""
@@ -206,6 +300,19 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None,
 
     items = extra_items + items
     categories = [{"name": k, "count": v} for k, v in sorted(cat_count.items(), key=lambda kv: (-kv[1], kv[0]))]
+    stats_out = dict(source_stats or {})
+    if extra_items:
+        # 手动收录也进按源统计，否则前端按源筛选时会把它藏起来
+        ex = {"label": "手动收录", "total": len(extra_items), "ok": 0,
+              "fixed": 0, "fail": 0, "templates": 0, "unknown": 0}
+        for it in extra_items:
+            if it["status"] == "FIXED":
+                ex["fixed"] += 1
+            elif it["status"] == "FAIL":
+                ex["fail"] += 1
+            else:
+                ex["unknown"] += 1
+        stats_out["extra"] = ex
     return {
         "checked_at": now,
         "total": len(items),
@@ -214,6 +321,7 @@ def build_catalog(now: str, index, problems, ok: int, checked=None, extras=None,
         "fail": fail_n,
         "unknown": unknown_n,
         "templates": template_n,
+        "sources": stats_out,
         "categories": categories,
         "items": items,
     }
@@ -229,7 +337,8 @@ def _record_failed(m, text, out_dir, rel_out, problems, errors):
         f.write(text)
     problems.append({
         "slug": slug, "name": m.get("name") or slug, "author": author_of(m),
-        "source": "https://son.zhiaon.top/m/%s.sgmodule" % slug,
+        "source": m.get("rawUrl") or "https://son.zhiaon.top/m/%s.sgmodule" % slug,
+        "sources": m.get("sources", [m.get("source", "son")]),
         "original_errors": ["CHECK_ERROR"],
         "changes": [],
         "status": "FAIL", "errors": errors, "install_url": "",
@@ -237,7 +346,8 @@ def _record_failed(m, text, out_dir, rel_out, problems, errors):
     })
 
 
-def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
+def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None, source_errors=None,
+        source_labels=None):
     # GitHub runner 是 UTC；页面和 INDEX 面向北京时间，统一按 UTC+8 记录
     now = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=8))).strftime("%Y-%m-%d %H:%M")
     base = base_url.rstrip("/")
@@ -252,14 +362,16 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     modules = {}
     checked = set()
     templates = set()
+    outcomes = {}
     review_by_slug = {}
     for m in index:
         slug = m["slug"]
         modules[slug] = [m.get("name") or slug, author_of(m)]
-        p = os.path.join(mods_dir, slug + ".sgmodule")
+        p = cache_path_for(mods_dir, m)
         try:
             text = open(p, encoding="utf-8", errors="replace").read()
         except FileNotFoundError:
+            outcomes[slug] = "UNKNOWN"
             continue
         checked.add(slug)
         # 单个模块体检/修复异常不能中断整批：原文存入 needs-manual，记为 FAIL 后继续
@@ -269,14 +381,17 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         except Exception as e:  # noqa: BLE001
             _record_failed(m, text, out_dir, rel_out, problems,
                            ["体检异常（已跳过）: %s" % str(e)[:120]])
+            outcomes[slug] = "FAIL"
             continue
         # 模板模块：不计入问题，不进 needs-manual，不计入 ok（ok 只算真正能装的）；
         # 只记入模板集合，由 build_catalog 单独统计
         if any(i.code == "TEMPLATE" for i in issues):
             templates.add(slug)
+            outcomes[slug] = "TEMPLATE"
             continue
         if not errs:
             ok += 1
+            outcomes[slug] = "OK"
             continue
 
         try:
@@ -284,13 +399,15 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         except Exception as e:  # noqa: BLE001
             _record_failed(m, text, out_dir, rel_out, problems,
                            ["修复异常（已跳过）: %s" % str(e)[:120]])
+            outcomes[slug] = "FAIL"
             continue
         if review:
             review_by_slug[slug] = review
         left = [i.message for i in issues1 if i.level == "ERROR"]
         entry = {
             "slug": slug, "name": m.get("name") or slug, "author": author_of(m),
-            "source": "https://son.zhiaon.top/m/%s.sgmodule" % slug,
+            "source": m.get("rawUrl") or "https://son.zhiaon.top/m/%s.sgmodule" % slug,
+            "sources": m.get("sources", [m.get("source", "son")]),
             "original_errors": sorted({i.code for i in errs}),
             "changes": changes,
         }
@@ -299,14 +416,37 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
             entry.update(status="FAIL", errors=left, install_url="")
         else:
             rel = "%s.fixed.sgmodule" % slug
+            # 文件名可能含中文/空格，安装链接里做 URL 编码（son 的纯 ASCII slug 不受影响）
             entry.update(status="FIXED", errors=[],
-                         install_url="%s/%s/%s" % (base, rel_out, rel))
+                         install_url="%s/%s/%s" % (base, rel_out, quote(rel)))
         dst = os.path.join(out_dir, rel)
         os.makedirs(os.path.dirname(dst), exist_ok=True)
         with open(dst, "w", encoding="utf-8", newline="\n") as f:
             f.write(new_text)
         entry["path"] = "%s/%s" % (rel_out, rel)
+        outcomes[slug] = entry["status"]
         problems.append(entry)
+
+    # 按源统计：去重后一个条目的结果计入它的每一个来源
+    labels = source_labels or {}
+    source_stats = {}
+    for m in index:
+        for sid in m.get("sources", [m.get("source", "son")]):
+            st = source_stats.setdefault(sid, {"label": labels.get(sid, sid), "total": 0,
+                                               "ok": 0, "fixed": 0, "fail": 0,
+                                               "templates": 0, "unknown": 0})
+            st["total"] += 1
+            oc = outcomes.get(m["slug"], "UNKNOWN")
+            if oc == "OK":
+                st["ok"] += 1
+            elif oc == "FIXED":
+                st["fixed"] += 1
+            elif oc == "FAIL":
+                st["fail"] += 1
+            elif oc == "TEMPLATE":
+                st["templates"] += 1
+            else:
+                st["unknown"] += 1
 
     # 清理已不需要的旧成品（问题被作者修好了 / 模块下线）
     keep_fixed = {e["slug"] + ".fixed.sgmodule" for e in problems if e["status"] == "FIXED"}
@@ -325,13 +465,21 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     fail = [e for e in problems if e["status"] == "FAIL"]
 
     L = []
-    L.append("# son.zhiaon.top 全站自动体检 & 修复索引")
+    L.append("# 多源模块自动体检 & 修复索引")
     L.append("")
     L.append("最近检查：%s　｜　每天 09:40（北京时间）自动重跑，无需人工操作" % now)
     L.append("")
     L.append("- 全站模块：**%d**　体检有 ERROR：**%d**（自动修复 **%d** · 需人工 **%d**）" % (
         len(index), len(problems), len(fixed), len(fail)))
     L.append("- 模板模块：**%d**（含 ${env} 等占位符，需实例化后使用，不计入问题）" % len(templates))
+    if source_stats:
+        L.append("- 数据来源：" + "；".join(
+            "%s %d 个（通过 %d · 已修复 %d · 需人工 %d）" % (
+                v.get("label") or k, v["total"], v["ok"], v["fixed"], v["fail"])
+            for k, v in sorted(source_stats.items())))
+    if source_errors:
+        L.append("- 本次跳过的源：" + "；".join(
+            "%s（%s）" % (e["source"], e["error"]) for e in source_errors))
     L.append("- **没出现在下面表格里的模块 = 体检通过**，直接安装站里的原链接即可。")
     L.append("- 出现过的模块若以后被作者修好，会自动从这里消失。")
     L.append("")
@@ -364,6 +512,7 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
     L.append("- 安装：把链接复制到 Surge「模块」→ 右上角「+」→「从 URL 安装」。链接固定，自动修复更新后点「更新」即可。")
     L.append("- 这里只是静态体检（占位符 / 写死参数 / Loon·QuanX 残留等），不会执行模块里的脚本。")
     L.append("- 任意其他来源（GitHub 等）的模块仍需手动提交：新建 Issue 贴链接，或编辑 `sources.txt`。")
+    L.append("- 想加整个仓库作为收录源：编辑 `sources.json`（GitHub 仓库源，自动列树抓取）。")
     L.append("")
 
     os.makedirs(out_dir, exist_ok=True)
@@ -393,9 +542,12 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         os.remove(review_path)
     with open(os.path.join(out_dir, "status.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump({"checked_at": now, "total": len(index), "ok": ok,
-                   "modules": modules, "problems": problems}, f, ensure_ascii=False, indent=1)
+                   "modules": modules, "problems": problems,
+                   "sources": source_stats, "source_errors": source_errors or []},
+                  f, ensure_ascii=False, indent=1)
         f.write("\n")
-    catalog = build_catalog(now, index, problems, ok, checked, extras=extras, templates=templates)
+    catalog = build_catalog(now, index, problems, ok, checked, extras=extras, templates=templates,
+                            source_stats=source_stats)
     with open(os.path.join(out_dir, "catalog.json"), "w", encoding="utf-8", newline="\n") as f:
         json.dump(catalog, f, ensure_ascii=False, separators=(",", ":"))
         f.write("\n")
@@ -403,13 +555,16 @@ def run(index, mods_dir: str, out_dir: str, base_url: str, extras=None):
         "total": len(index), "ok": ok, "problems": len(problems),
         "fixed": len(fixed), "fail": len(fail), "unknown": catalog["unknown"],
         "templates": len(templates), "review": len(review_by_slug),
+        "sources": source_stats,
     }
 
 
 def main():
-    ap = argparse.ArgumentParser(description="全站自动体检 + 自动修复")
+    ap = argparse.ArgumentParser(description="多源自动体检 + 自动修复")
     ap.add_argument("--index-url", default=INDEX_URL)
-    ap.add_argument("--index-file", default=None)
+    ap.add_argument("--index-file", default=None,
+                    help="son 索引本地文件（离线测试用；GitHub 源仍按 sources.json 实时拉取）")
+    ap.add_argument("--sources", default=SOURCES_FILE, help="收录源配置文件（默认 sources.json）")
     ap.add_argument("--mods-dir", default="cache/mods")
     ap.add_argument("--meta-file", default="cache/meta.json")
     ap.add_argument("--refresh", action="store_true")
@@ -418,11 +573,51 @@ def main():
     ap.add_argument("--extras", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "extras.json"))
     args = ap.parse_args()
 
-    index = load_index(args.index_url, args.index_file)
+    son_index = load_index(args.index_url, args.index_file)
+    index, source_errors, listed = load_all_indexes(son_index, args.sources)
+    print("sources: %d entries from %s" % (len(index), sorted(listed)))
+    if source_errors:
+        print("skipped sources:", source_errors)
     stats, errs = sync_mods(index, args.mods_dir, args.meta_file, refresh=args.refresh)
     print("sync:", stats, ("download errors: %d" % len(errs)) if errs else "")
+
+    # GitHub 源条目按文件里的 #! 头补全名称/作者/描述/分类
+    for m in index:
+        if m.get("source") == "son":
+            continue
+        p = cache_path_for(args.mods_dir, m)
+        try:
+            with open(p, encoding="utf-8", errors="replace") as f:
+                enrich_from_text(m, f.read())
+        except FileNotFoundError:
+            pass
+
+    # 按内容 hash 去重（同内容多源只留一份，记下全部来源）。
+    # 注意：expected（缓存保留集合）按去重前的全量 index 算——被合并掉的条目
+    # 只是目录里不单列，它的缓存文件下次 sync 还要用，不能当成过期文件清掉。
+    expected = {cache_path_for(args.mods_dir, m) for m in index}
+    n_before = len(index)
+
+    def _read(e):
+        with open(cache_path_for(args.mods_dir, e), encoding="utf-8", errors="replace") as f:
+            return f.read()
+
+    index = dedupe_entries(index, _read)
+    print("dedupe: %d -> %d entries" % (n_before, len(index)))
+
+    # 清掉旧缓存（son 旧扁平位置 + 已下线模块）
+    pruned = prune_cache(args.mods_dir, expected, listed)
+    if pruned:
+        print("pruned %d stale cache files" % len(pruned))
+
+    configs = load_sources(args.sources)
+    labels = {"son": "son.zhiaon.top", "extra": "手动收录"}
+    for c in configs:
+        labels[c["id"]] = c.get("label") or c["id"]
+
     extras = load_extras(args.extras)
-    s = run(index, args.mods_dir, args.out, args.base_url, extras=extras)
+    s = run(index, args.mods_dir, args.out, args.base_url, extras=extras,
+            source_errors=source_errors, source_labels=labels)
     print("result:", s)
 
 
