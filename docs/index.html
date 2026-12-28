@@ -270,6 +270,7 @@ footer a{color:var(--muted)}
     <div class="catalog-tools">
       <input id="search" class="search" type="search" placeholder="搜模块名 / 作者 / 标签，如：淘宝、去广告、奶思" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="search" aria-label="搜索模块">
       <div id="chips" class="chips" role="group" aria-label="分类筛选"></div>
+      <div id="srcChips" class="chips" role="group" aria-label="来源筛选"></div>
     </div>
     <div id="modList" class="mod-list"></div>
     <div id="emptyHint" class="empty hidden">没有匹配的模块。换个关键词或分类；其他站点的链接用上方输入框检查。</div>
@@ -309,7 +310,7 @@ footer a{color:var(--muted)}
   var toastTimer = null;
   var filtered = [];
   var shown = 0;
-  var state = { filter: 'all', q: '' };
+  var state = { filter: 'all', q: '', src: 'all' };
 
   function esc(s) {
     return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
@@ -384,6 +385,18 @@ footer a{color:var(--muted)}
     return 'https://son.zhiaon.top/m/' + encodeURIComponent(slug) + '.sgmodule';
   }
 
+  // 非 son 源的模块没有 son 站内链接，用它自己的 raw 直链做安装回退
+  function rawUrlFor(it) {
+    return it.raw_url || sourceUrl(it.slug);
+  }
+
+  function srcLabels(it) {
+    var srcs = it.source || ['son'];
+    return srcs.map(function (s) {
+      return (DATA.sources && DATA.sources[s] && DATA.sources[s].label) || s;
+    }).join(' + ');
+  }
+
   function fixedUrl(slug) {
     return 'https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/' + encodeURIComponent(slug) + '.fixed.sgmodule';
   }
@@ -399,12 +412,12 @@ footer a{color:var(--muted)}
   function issueUrlFor(it) {
     return 'https://github.com/PurrDuet/Smt/issues/new?title=' +
       encodeURIComponent('人工处理：' + (it.name || it.slug) + ' (' + it.slug + ')') +
-      '&body=' + encodeURIComponent(sourceUrl(it.slug));
+      '&body=' + encodeURIComponent(rawUrlFor(it));
   }
 
   function installUrlFor(it) {
     if (it.install_url) return it.install_url;
-    return sourceUrl(it.slug);
+    return rawUrlFor(it);
   }
 
   function loadData() {
@@ -423,7 +436,10 @@ footer a{color:var(--muted)}
         if (!it || !it.slug) continue;
         var tags = (it.tags || []).join(' ');
         data._bySlug[String(it.slug).toLowerCase()] = it;
-        data._hay[it.slug] = [it.name, it.slug, it.author, it.category, tags, it.desc].join(' ').toLowerCase();
+        var srcText = (it.source || []).map(function (s) {
+          return (data.sources && data.sources[s] && data.sources[s].label) || s;
+        }).join(' ');
+        data._hay[it.slug] = [it.name, it.slug, it.author, it.category, tags, it.desc, srcText].join(' ').toLowerCase();
         if (it.aliases && it.aliases.length) {
           for (var j = 0; j < it.aliases.length; j++) {
             var a = normUrl(it.aliases[j]);
@@ -434,6 +450,7 @@ footer a{color:var(--muted)}
       DATA = data;
       renderSummary();
       renderChips();
+      renderSrcChips();
       applyFilter(true);
       $('#dataBanner').classList.add('hidden');
       return data;
@@ -471,6 +488,13 @@ footer a{color:var(--muted)}
     var note = '每日 09:40 自动重跑；体检通过的模块直接点下方列表安装，不用再开 son.zhiaon.top。';
     if (DATA.unknown) note += ' 本次有 ' + DATA.unknown + ' 个模块未成功检查（标「未体检」）。';
     if (DATA.templates) note += ' 另有 ' + DATA.templates + ' 个模板模块（标「模板」），需实例化后使用，不能直接安装。';
+    if (DATA.sources) {
+      var labels = Object.keys(DATA.sources).map(function (id) {
+        var s = DATA.sources[id];
+        return (s.label || id);
+      });
+      note += ' 数据来源：' + labels.join('、') + '。';
+    }
     $('#updatedNote').textContent = note;
   }
 
@@ -489,6 +513,20 @@ footer a{color:var(--muted)}
         '" data-filter="' + esc(c.key) + '">' + esc(c.label) + ' <span>' + c.count + '</span></button>';
     }).join('');
     $('#chips').innerHTML = html;
+  }
+
+  function renderSrcChips() {
+    var box = $('#srcChips');
+    if (!DATA.sources) { box.innerHTML = ''; return; }
+    var chips = [{ key: 'all', label: '全部来源', count: DATA.total }];
+    Object.keys(DATA.sources).forEach(function (id) {
+      var s = DATA.sources[id];
+      chips.push({ key: id, label: s.label || id, count: s.total });
+    });
+    box.innerHTML = chips.map(function (c) {
+      return '<button type="button" class="chip-btn' + (state.src === c.key ? ' active' : '') +
+        '" data-src="' + esc(c.key) + '">' + esc(c.label) + ' <span>' + c.count + '</span></button>';
+    }).join('');
   }
 
   function rowHtml(it) {
@@ -515,6 +553,8 @@ footer a{color:var(--muted)}
     var meta = [];
     if (it.author) meta.push(esc(it.author));
     meta.push(esc(it.category || '其他'));
+    var srcs = it.source || ['son'];
+    if (!(srcs.length === 1 && srcs[0] === 'son')) meta.push(esc(srcLabels(it)));
     if (it.tags && it.tags.length) meta.push(esc(it.tags.slice(0, 3).join(' · ')));
     return '<div class="mod">' +
       '<div class="mod-main">' +
@@ -558,6 +598,10 @@ footer a{color:var(--muted)}
       if (f === 'fixed' && it.status !== 'FIXED') return false;
       if (f === 'fail' && it.status !== 'FAIL') return false;
       if (f !== 'all' && f !== 'usable' && f !== 'fixed' && f !== 'fail' && it.category !== f) return false;
+      if (state.src !== 'all') {
+        var srcs = it.source || ['son'];
+        if (srcs.indexOf(state.src) === -1) return false;
+      }
       if (!tokens.length) return true;
       var hay = DATA._hay[it.slug] || '';
       for (var i = 0; i < tokens.length; i++) {
@@ -598,7 +642,7 @@ footer a{color:var(--muted)}
         chipClass: 'warn', chipText: '本次未体检', name: it.name || it.slug, author: it.author,
         meta: it.slug + ' · ' + (it.category || '其他') + ' · 未成功检查',
         msg: '这个模块在本次体检时没有成功下载或检查，无法确认能不能用。建议等下一次 09:40 体检；仍要安装可点下方按钮，风险自负。',
-        list: [], installUrl: sourceUrl(it.slug), rawUrl: ''
+        list: [], installUrl: rawUrlFor(it), rawUrl: ''
       };
     }
     return {
@@ -758,6 +802,14 @@ footer a{color:var(--muted)}
       applyFilter(true);
       var title = $('#catalogTitle');
       if (title && title.scrollIntoView) title.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    $('#srcChips').addEventListener('click', function (e) {
+      var btn = e.target.closest ? e.target.closest('.chip-btn') : null;
+      if (!btn) return;
+      state.src = btn.getAttribute('data-src') || 'all';
+      renderSrcChips();
+      applyFilter(true);
     });
 
     $('#loadMore').addEventListener('click', function () {
