@@ -2,7 +2,7 @@ name: Daily auto-check all modules
 
 on:
   schedule:
-    - cron: "40 1 * * *"   # 每天 09:40（北京时间）
+    - cron: "10 2 * * *"   # 每天 10:10（北京时间），与 fix.yml 的 09:40 错开，避免同时 git push 撞车
   workflow_dispatch:
   push:
     paths:
@@ -12,7 +12,7 @@ on:
 permissions:
   contents: write
   pages: write
-  id-token: write
+id-token: <redacted>
 
 concurrency:
   group: site-watch
@@ -34,7 +34,8 @@ jobs:
           path: |
             cache/mods
             cache/meta.json
-          key: site-mods-${{ github.run_id }}
+          # 缓存 key 用固定版本；之前用 github.run_id 导致精确命中永远失败
+          key: site-mods-v1
           restore-keys: site-mods-
 
       - name: Check & auto-fix whole site
@@ -49,6 +50,8 @@ jobs:
           cp fixed/auto/catalog.json docs/catalog.json
 
       - name: Commit results
+        # auto_site_fix.py 失败时退出码为 1；加 if: always() 保证 _last_error.txt 仍能提交上去
+        if: always()
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
