@@ -1,7 +1,7 @@
 {
- "checked_at": "2026-12-28 11:01",
- "total": 1869,
- "ok": 1820,
+ "checked_at": "2026-12-28 14:18",
+ "total": 2128,
+ "ok": 1839,
  "modules": {
   "httpdns": [
    "[顶部]HTTPDNS拦截器",
@@ -4811,10 +4811,6 @@
    "节点测速推荐",
    "v8.1"
   ],
-  "panel-v3": [
-   "面板合集v3",
-   "ty7817"
-  ],
   "pro": [
    "全局速度优化Pro v6",
    "ty7817"
@@ -4955,10 +4951,6 @@
    "Cloudflare 一键优选（预览版）",
    "nuvora-f44c84"
   ],
-  "cf-autorank": [
-   "Cloudflare 一键优选（预览版）",
-   "nuvora-f44c84"
-  ],
   "didi-adblock-lite": [
    "滴滴出行 · 广告过滤",
    "nuvora-f44c84"
@@ -4968,10 +4960,6 @@
    "nuvora-f44c84"
   ],
   "cf-autorank-0-1-23": [
-   "Cloudflare 一键优选（预览版）",
-   "nuvora-f44c84"
-  ],
-  "cf-autorank-0-1-24": [
    "Cloudflare 一键优选（预览版）",
    "nuvora-f44c84"
   ],
@@ -7315,10 +7303,6 @@
    "Google重定向",
    "cc63"
   ],
-  "weiboblock": [
-   "Weibo",
-   "deezertidal"
-  ],
   "douban": [
    "豆瓣影视",
    "deezertidal"
@@ -7478,33 +7462,1088 @@
   "weread": [
    "微信阅读精简",
    "Maasea"
+  ],
+  "loon_to_surge__BoxJs": [
+   "BoxJs",
+   "chavyleung"
+  ],
+  "loon_to_surge__Script-Hub": [
+   "Script-Hub",
+   "xream"
+  ],
+  "loon_to_surge__Sub-Store": [
+   "Sub-Store",
+   "Peng-YM"
+  ],
+  "loon_to_surge__1.1.1.1配置管理": [
+   "1.1.1.1配置管理",
+   "可莉"
+  ],
+  "loon_to_surge__12306去广告": [
+   "12306去广告",
+   "可莉"
+  ],
+  "loon_to_surge__123云盘去广告": [
+   "123云盘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__360摄像机去广告": [
+   "360摄像机去广告",
+   "可莉"
+  ],
+  "loon_to_surge__360智慧生活去广告": [
+   "360智慧生活去广告",
+   "可莉"
+  ],
+  "loon_to_surge__36氪去广告": [
+   "36氪去广告",
+   "可莉"
+  ],
+  "loon_to_surge__555电影去广告": [
+   "555电影去广告",
+   "可莉"
+  ],
+  "loon_to_surge__5EPlay去广告": [
+   "5EPlay去广告",
+   "可莉"
+  ],
+  "loon_to_surge__B612咔叽去广告": [
+   "B612咔叽去广告",
+   "可莉"
+  ],
+  "loon_to_surge__CC直播去广告": [
+   "CC直播去广告",
+   "可莉"
+  ],
+  "loon_to_surge__DJ多多去广告": [
+   "DJ多多去广告",
+   "可莉"
+  ],
+  "loon_to_surge__DNS防泄露": [
+   "DNS防泄露",
+   "可莉"
+  ],
+  "loon_to_surge__Dlabel云标签去广告": [
+   "Dlabel云标签去广告",
+   "可莉"
+  ],
+  "loon_to_surge__ECOVACS HOME去广告": [
+   "ECOVACS HOME去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Fileball网盘挂载": [
+   "Fileball网盘挂载",
+   "可莉"
+  ],
+  "loon_to_surge__Foodie去广告": [
+   "Foodie去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Google搜索重定向": [
+   "Google搜索重定向",
+   "可莉"
+  ],
+  "loon_to_surge__HTTPDNS拦截器": [
+   "HTTPDNS拦截器",
+   "可莉"
+  ],
+  "loon_to_surge__Hong Kong Toolbar去广告": [
+   "Hong Kong Toolbar去广告",
+   "可莉"
+  ],
+  "loon_to_surge__IPA工具箱助手": [
+   "IPA工具箱助手",
+   "可莉"
+  ],
+  "loon_to_surge__Jump去广告": [
+   "Jump去广告",
+   "可莉"
+  ],
+  "loon_to_surge__KOOK去广告": [
+   "KOOK去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Keep去广告": [
+   "Keep去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Line去广告": [
+   "Line去广告",
+   "可莉"
+  ],
+  "loon_to_surge__OKOK去广告": [
+   "OKOK去广告",
+   "可莉"
+  ],
+  "loon_to_surge__PICOOC去广告": [
+   "PICOOC去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Pinterest去广告": [
+   "Pinterest去广告",
+   "可莉"
+  ],
+  "loon_to_surge__QQ链接解锁": [
+   "QQ链接解锁",
+   "可莉"
+  ],
+  "loon_to_surge__QQ音乐去广告": [
+   "QQ音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__RQrun去广告": [
+   "RQrun去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Reddit去广告": [
+   "Reddit去广告",
+   "可莉"
+  ],
+  "loon_to_surge__ReelShort去广告": [
+   "ReelShort去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Roborock去广告": [
+   "Roborock去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Sofascore去广告": [
+   "Sofascore去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Soul去广告": [
+   "Soul去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Spotify去广告": [
+   "Spotify去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Spotify歌词增强": [
+   "Spotify歌词增强",
+   "可莉"
+  ],
+  "loon_to_surge__Telegram重定向": [
+   "Telegram重定向",
+   "可莉"
+  ],
+  "loon_to_surge__TeraBox去广告": [
+   "TeraBox去广告",
+   "可莉"
+  ],
+  "loon_to_surge__TestFlight地区解锁": [
+   "TestFlight地区解锁",
+   "可莉"
+  ],
+  "loon_to_surge__TubeMax去广告": [
+   "TubeMax去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Tumblr去广告": [
+   "Tumblr去广告",
+   "可莉"
+  ],
+  "loon_to_surge__Uki去广告": [
+   "Uki去广告",
+   "可莉"
+  ],
+  "loon_to_surge__VVebo时间线修复": [
+   "VVebo时间线修复",
+   "可莉"
+  ],
+  "loon_to_surge__WARP节点查询": [
+   "WARP节点查询",
+   "可莉"
+  ],
+  "loon_to_surge__WakeUp课程表去广告": [
+   "WakeUp课程表去广告",
+   "可莉"
+  ],
+  "loon_to_surge__YY去广告": [
+   "YY去广告",
+   "可莉"
+  ],
+  "loon_to_surge__YY语音去广告": [
+   "YY语音去广告",
+   "可莉"
+  ],
+  "loon_to_surge__YouTube去广告": [
+   "YouTube去广告",
+   "可莉"
+  ],
+  "loon_to_surge__YouTube双语翻译": [
+   "YouTube双语翻译",
+   "可莉"
+  ],
+  "loon_to_surge__ZAKER去广告": [
+   "ZAKER去广告",
+   "可莉"
+  ],
+  "loon_to_surge__e充电去广告": [
+   "e充电去广告",
+   "可莉"
+  ],
+  "loon_to_surge__一刻相册去广告": [
+   "一刻相册去广告",
+   "可莉"
+  ],
+  "loon_to_surge__一甜相机去广告": [
+   "一甜相机去广告",
+   "可莉"
+  ],
+  "loon_to_surge__七猫小说去广告": [
+   "七猫小说去广告",
+   "可莉"
+  ],
+  "loon_to_surge__下厨房去广告": [
+   "下厨房去广告",
+   "可莉"
+  ],
+  "loon_to_surge__两步路户外助手去广告": [
+   "两步路户外助手去广告",
+   "可莉"
+  ],
+  "loon_to_surge__中华万年历去广告": [
+   "中华万年历去广告",
+   "可莉"
+  ],
+  "loon_to_surge__中国人保去广告": [
+   "中国人保去广告",
+   "可莉"
+  ],
+  "loon_to_surge__中国天气去广告": [
+   "中国天气去广告",
+   "可莉"
+  ],
+  "loon_to_surge__中国移动云盘去广告": [
+   "中国移动云盘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__丰巢去广告": [
+   "丰巢去广告",
+   "可莉"
+  ],
+  "loon_to_surge__乐播投屏去广告": [
+   "乐播投屏去广告",
+   "可莉"
+  ],
+  "loon_to_surge__书旗小说去广告": [
+   "书旗小说去广告",
+   "可莉"
+  ],
+  "loon_to_surge__云鲸智能去广告": [
+   "云鲸智能去广告",
+   "可莉"
+  ],
+  "loon_to_surge__京东去广告": [
+   "京东去广告",
+   "可莉"
+  ],
+  "loon_to_surge__京东外卖去广告": [
+   "京东外卖去广告",
+   "可莉"
+  ],
+  "loon_to_surge__京东比价": [
+   "京东比价",
+   "可莉"
+  ],
+  "loon_to_surge__亲宝宝去广告": [
+   "亲宝宝去广告",
+   "可莉"
+  ],
+  "loon_to_surge__什么值得买去广告": [
+   "什么值得买去广告",
+   "可莉"
+  ],
+  "loon_to_surge__他趣去广告": [
+   "他趣去广告",
+   "可莉"
+  ],
+  "loon_to_surge__代理链路检测": [
+   "代理链路检测",
+   "可莉"
+  ],
+  "loon_to_surge__优酷视频去广告": [
+   "优酷视频去广告",
+   "可莉"
+  ],
+  "loon_to_surge__健康160去广告": [
+   "健康160去广告",
+   "可莉"
+  ],
+  "loon_to_surge__全民K歌去广告": [
+   "全民K歌去广告",
+   "可莉"
+  ],
+  "loon_to_surge__凤凰新闻去广告": [
+   "凤凰新闻去广告",
+   "可莉"
+  ],
+  "loon_to_surge__创维智慧云去广告": [
+   "创维智慧云去广告",
+   "可莉"
+  ],
+  "loon_to_surge__前程无忧去广告": [
+   "前程无忧去广告",
+   "可莉"
+  ],
+  "loon_to_surge__剑网三无界去广告": [
+   "剑网三无界去广告",
+   "可莉"
+  ],
+  "loon_to_surge__医考帮去广告": [
+   "医考帮去广告",
+   "可莉"
+  ],
+  "loon_to_surge__华住会去广告": [
+   "华住会去广告",
+   "可莉"
+  ],
+  "loon_to_surge__华尔街见闻去广告": [
+   "华尔街见闻去广告",
+   "可莉"
+  ],
+  "loon_to_surge__南网在线去广告": [
+   "南网在线去广告",
+   "可莉"
+  ],
+  "loon_to_surge__口袋壁纸去广告": [
+   "口袋壁纸去广告",
+   "可莉"
+  ],
+  "loon_to_surge__叮咚买菜去广告": [
+   "叮咚买菜去广告",
+   "可莉"
+  ],
+  "loon_to_surge__可莉广告过滤器": [
+   "可莉广告过滤器",
+   "可莉"
+  ],
+  "loon_to_surge__向日葵去广告": [
+   "向日葵去广告",
+   "可莉"
+  ],
+  "loon_to_surge__启信宝去广告": [
+   "启信宝去广告",
+   "可莉"
+  ],
+  "loon_to_surge__哔哩哔哩去广告": [
+   "哔哩哔哩去广告",
+   "可莉"
+  ],
+  "loon_to_surge__哔哩哔哩漫画去广告": [
+   "哔哩哔哩漫画去广告",
+   "可莉"
+  ],
+  "loon_to_surge__喜马拉雅去广告": [
+   "喜马拉雅去广告",
+   "可莉"
+  ],
+  "loon_to_surge__图怪兽去广告": [
+   "图怪兽去广告",
+   "可莉"
+  ],
+  "loon_to_surge__堆糖去广告": [
+   "堆糖去广告",
+   "可莉"
+  ],
+  "loon_to_surge__墨迹天气去广告": [
+   "墨迹天气去广告",
+   "可莉"
+  ],
+  "loon_to_surge__多屏互动去广告": [
+   "多屏互动去广告",
+   "可莉"
+  ],
+  "loon_to_surge__大姨妈月经期助手去广告": [
+   "大姨妈月经期助手去广告",
+   "可莉"
+  ],
+  "loon_to_surge__大麦去广告": [
+   "大麦去广告",
+   "可莉"
+  ],
+  "loon_to_surge__天天跳绳去广告": [
+   "天天跳绳去广告",
+   "可莉"
+  ],
+  "loon_to_surge__天气通去广告": [
+   "天气通去广告",
+   "可莉"
+  ],
+  "loon_to_surge__天气预报去广告": [
+   "天气预报去广告",
+   "可莉"
+  ],
+  "loon_to_surge__天猫校园去广告": [
+   "天猫校园去广告",
+   "可莉"
+  ],
+  "loon_to_surge__夸克去广告": [
+   "夸克去广告",
+   "可莉"
+  ],
+  "loon_to_surge__夸克扫描王去广告": [
+   "夸克扫描王去广告",
+   "可莉"
+  ],
+  "loon_to_surge__好轻去广告": [
+   "好轻去广告",
+   "可莉"
+  ],
+  "loon_to_surge__威锋去广告": [
+   "威锋去广告",
+   "可莉"
+  ],
+  "loon_to_surge__学习通去广告": [
+   "学习通去广告",
+   "可莉"
+  ],
+  "loon_to_surge__完美世界电竞去广告": [
+   "完美世界电竞去广告",
+   "可莉"
+  ],
+  "loon_to_surge__宝宝树孕育去广告": [
+   "宝宝树孕育去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小喵看书去广告": [
+   "小喵看书去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小宇宙去广告": [
+   "小宇宙去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小店掌柜去广告": [
+   "小店掌柜去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小桔充电去广告": [
+   "小桔充电去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小白智慧打印去广告": [
+   "小白智慧打印去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小睡眠去广告": [
+   "小睡眠去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小米音箱去广告": [
+   "小米音箱去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小红书去广告": [
+   "小红书去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小蚕霸王餐去广告": [
+   "小蚕霸王餐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小象超市去广告": [
+   "小象超市去广告",
+   "可莉"
+  ],
+  "loon_to_surge__小黑盒去广告": [
+   "小黑盒去广告",
+   "可莉"
+  ],
+  "loon_to_surge__帆书去广告": [
+   "帆书去广告",
+   "可莉"
+  ],
+  "loon_to_surge__广告平台拦截器": [
+   "广告平台拦截器",
+   "可莉"
+  ],
+  "loon_to_surge__库街区去广告": [
+   "库街区去广告",
+   "可莉"
+  ],
+  "loon_to_surge__彩云天气去广告": [
+   "彩云天气去广告",
+   "可莉"
+  ],
+  "loon_to_surge__得物去广告": [
+   "得物去广告",
+   "可莉"
+  ],
+  "loon_to_surge__得间小说去广告": [
+   "得间小说去广告",
+   "可莉"
+  ],
+  "loon_to_surge__微信公众号去广告": [
+   "微信公众号去广告",
+   "可莉"
+  ],
+  "loon_to_surge__微信外部链接解锁": [
+   "微信外部链接解锁",
+   "可莉"
+  ],
+  "loon_to_surge__微博去广告": [
+   "微博去广告",
+   "可莉"
+  ],
+  "loon_to_surge__微博轻享版去广告": [
+   "微博轻享版去广告",
+   "可莉"
+  ],
+  "loon_to_surge__微店去广告": [
+   "微店去广告",
+   "可莉"
+  ],
+  "loon_to_surge__微脉圈去广告": [
+   "微脉圈去广告",
+   "可莉"
+  ],
+  "loon_to_surge__快对去广告": [
+   "快对去广告",
+   "可莉"
+  ],
+  "loon_to_surge__快影去广告": [
+   "快影去广告",
+   "可莉"
+  ],
+  "loon_to_surge__快手去广告": [
+   "快手去广告",
+   "可莉"
+  ],
+  "loon_to_surge__快捷搜索": [
+   "快捷搜索",
+   "可莉"
+  ],
+  "loon_to_surge__快看漫画去广告": [
+   "快看漫画去广告",
+   "可莉"
+  ],
+  "loon_to_surge__快递100去广告": [
+   "快递100去广告",
+   "可莉"
+  ],
+  "loon_to_surge__慧生活798去广告": [
+   "慧生活798去广告",
+   "可莉"
+  ],
+  "loon_to_surge__成分喵去广告": [
+   "成分喵去广告",
+   "可莉"
+  ],
+  "loon_to_surge__挖财记账去广告-2": [
+   "挖财记账去广告-2",
+   "可莉"
+  ],
+  "loon_to_surge__挖财记账去广告": [
+   "挖财记账去广告",
+   "可莉"
+  ],
+  "loon_to_surge__掌上无畏契约去广告": [
+   "掌上无畏契约去广告",
+   "可莉"
+  ],
+  "loon_to_surge__掌上英雄联盟去广告": [
+   "掌上英雄联盟去广告",
+   "可莉"
+  ],
+  "loon_to_surge__掌阅去广告": [
+   "掌阅去广告",
+   "可莉"
+  ],
+  "loon_to_surge__排班日历去广告": [
+   "排班日历去广告",
+   "可莉"
+  ],
+  "loon_to_surge__推栏去广告": [
+   "推栏去广告",
+   "可莉"
+  ],
+  "loon_to_surge__摩天轮去广告": [
+   "摩天轮去广告",
+   "可莉"
+  ],
+  "loon_to_surge__摩托范去广告": [
+   "摩托范去广告",
+   "可莉"
+  ],
+  "loon_to_surge__收银通商户端去广告": [
+   "收银通商户端去广告",
+   "可莉"
+  ],
+  "loon_to_surge__数字心动去广告": [
+   "数字心动去广告",
+   "可莉"
+  ],
+  "loon_to_surge__斗鱼去广告": [
+   "斗鱼去广告",
+   "可莉"
+  ],
+  "loon_to_surge__新浪财经去广告": [
+   "新浪财经去广告",
+   "可莉"
+  ],
+  "loon_to_surge__无他相机去广告": [
+   "无他相机去广告",
+   "可莉"
+  ],
+  "loon_to_surge__易校园去广告": [
+   "易校园去广告",
+   "可莉"
+  ],
+  "loon_to_surge__智慧苏州去广告": [
+   "智慧苏州去广告",
+   "可莉"
+  ],
+  "loon_to_surge__智联招聘去广告": [
+   "智联招聘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__最右去广告": [
+   "最右去广告",
+   "可莉"
+  ],
+  "loon_to_surge__最美壁纸去广告": [
+   "最美壁纸去广告",
+   "可莉"
+  ],
+  "loon_to_surge__有道云笔记去广告": [
+   "有道云笔记去广告",
+   "可莉"
+  ],
+  "loon_to_surge__有道翻译官去广告": [
+   "有道翻译官去广告",
+   "可莉"
+  ],
+  "loon_to_surge__朴朴超市去广告": [
+   "朴朴超市去广告",
+   "可莉"
+  ],
+  "loon_to_surge__每日赛车去广告": [
+   "每日赛车去广告",
+   "可莉"
+  ],
+  "loon_to_surge__比心去广告": [
+   "比心去广告",
+   "可莉"
+  ],
+  "loon_to_surge__比特球云盘去广告": [
+   "比特球云盘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__汽水音乐去广告": [
+   "汽水音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__汽车之家去广告": [
+   "汽车之家去广告",
+   "可莉"
+  ],
+  "loon_to_surge__沃尔玛去广告": [
+   "沃尔玛去广告",
+   "可莉"
+  ],
+  "loon_to_surge__波点音乐去广告": [
+   "波点音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__测测去广告": [
+   "测测去广告",
+   "可莉"
+  ],
+  "loon_to_surge__海雀去广告": [
+   "海雀去广告",
+   "可莉"
+  ],
+  "loon_to_surge__淘宝去广告": [
+   "淘宝去广告",
+   "可莉"
+  ],
+  "loon_to_surge__淘票票去广告": [
+   "淘票票去广告",
+   "可莉"
+  ],
+  "loon_to_surge__滴滴去广告": [
+   "滴滴去广告",
+   "可莉"
+  ],
+  "loon_to_surge__滴答出行去广告": [
+   "滴答出行去广告",
+   "可莉"
+  ],
+  "loon_to_surge__漫客栈去广告": [
+   "漫客栈去广告",
+   "可莉"
+  ],
+  "loon_to_surge__爱企查去广告": [
+   "爱企查去广告",
+   "可莉"
+  ],
+  "loon_to_surge__爱奇艺去广告": [
+   "爱奇艺去广告",
+   "可莉"
+  ],
+  "loon_to_surge__猫耳FM去广告": [
+   "猫耳FM去广告",
+   "可莉"
+  ],
+  "loon_to_surge__瑞幸咖啡去广告": [
+   "瑞幸咖啡去广告",
+   "可莉"
+  ],
+  "loon_to_surge__番茄小说去广告": [
+   "番茄小说去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度地图去广告": [
+   "百度地图去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度文库去广告": [
+   "百度文库去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度网盘去广告": [
+   "百度网盘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度网页去广告": [
+   "百度网页去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度翻译去广告": [
+   "百度翻译去广告",
+   "可莉"
+  ],
+  "loon_to_surge__百度输入法去广告": [
+   "百度输入法去广告",
+   "可莉"
+  ],
+  "loon_to_surge__皮皮虾去广告": [
+   "皮皮虾去广告",
+   "可莉"
+  ],
+  "loon_to_surge__盒马去广告": [
+   "盒马去广告",
+   "可莉"
+  ],
+  "loon_to_surge__盖得排行去广告": [
+   "盖得排行去广告",
+   "可莉"
+  ],
+  "loon_to_surge__直播吧去广告": [
+   "直播吧去广告",
+   "可莉"
+  ],
+  "loon_to_surge__省钱快报去广告": [
+   "省钱快报去广告",
+   "可莉"
+  ],
+  "loon_to_surge__看家王去广告": [
+   "看家王去广告",
+   "可莉"
+  ],
+  "loon_to_surge__知乎去广告": [
+   "知乎去广告",
+   "可莉"
+  ],
+  "loon_to_surge__知识星球去水印": [
+   "知识星球去水印",
+   "可莉"
+  ],
+  "loon_to_surge__磁力宅播放器去广告": [
+   "磁力宅播放器去广告",
+   "可莉"
+  ],
+  "loon_to_surge__稿定设计去广告": [
+   "稿定设计去广告",
+   "可莉"
+  ],
+  "loon_to_surge__米游社去广告": [
+   "米游社去广告",
+   "可莉"
+  ],
+  "loon_to_surge__粉笔去广告": [
+   "粉笔去广告",
+   "可莉"
+  ],
+  "loon_to_surge__纵横小说去广告": [
+   "纵横小说去广告",
+   "可莉"
+  ],
+  "loon_to_surge__纷玩岛去广告": [
+   "纷玩岛去广告",
+   "可莉"
+  ],
+  "loon_to_surge__网易云音乐去广告": [
+   "网易云音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__网易大神去广告": [
+   "网易大神去广告",
+   "可莉"
+  ],
+  "loon_to_surge__网易新闻去广告": [
+   "网易新闻去广告",
+   "可莉"
+  ],
+  "loon_to_surge__网易有道词典去广告": [
+   "网易有道词典去广告",
+   "可莉"
+  ],
+  "loon_to_surge__网易邮箱大师去广告": [
+   "网易邮箱大师去广告",
+   "可莉"
+  ],
+  "loon_to_surge__美丽修行去广告": [
+   "美丽修行去广告",
+   "可莉"
+  ],
+  "loon_to_surge__美图秀秀去广告": [
+   "美图秀秀去广告",
+   "可莉"
+  ],
+  "loon_to_surge__美柚去广告": [
+   "美柚去广告",
+   "可莉"
+  ],
+  "loon_to_surge__美颜相机去广告": [
+   "美颜相机去广告",
+   "可莉"
+  ],
+  "loon_to_surge__美食杰去广告": [
+   "美食杰去广告",
+   "可莉"
+  ],
+  "loon_to_surge__联掌门户去广告": [
+   "联掌门户去广告",
+   "可莉"
+  ],
+  "loon_to_surge__胖乖生活去广告": [
+   "胖乖生活去广告",
+   "可莉"
+  ],
+  "loon_to_surge__脉脉去广告": [
+   "脉脉去广告",
+   "可莉"
+  ],
+  "loon_to_surge__腾讯文档去广告": [
+   "腾讯文档去广告",
+   "可莉"
+  ],
+  "loon_to_surge__航旅纵横去广告": [
+   "航旅纵横去广告",
+   "可莉"
+  ],
+  "loon_to_surge__芒果TV去广告": [
+   "芒果TV去广告",
+   "可莉"
+  ],
+  "loon_to_surge__菜鸟去广告": [
+   "菜鸟去广告",
+   "可莉"
+  ],
+  "loon_to_surge__萌娘百科去广告": [
+   "萌娘百科去广告",
+   "可莉"
+  ],
+  "loon_to_surge__萝卜快跑去广告": [
+   "萝卜快跑去广告",
+   "可莉"
+  ],
+  "loon_to_surge__萤石云视频去广告": [
+   "萤石云视频去广告",
+   "可莉"
+  ],
+  "loon_to_surge__薄荷健康去广告": [
+   "薄荷健康去广告",
+   "可莉"
+  ],
+  "loon_to_surge__虎嗅去广告": [
+   "虎嗅去广告",
+   "可莉"
+  ],
+  "loon_to_surge__虎扑去广告": [
+   "虎扑去广告",
+   "可莉"
+  ],
+  "loon_to_surge__蜗牛睡眠去广告": [
+   "蜗牛睡眠去广告",
+   "可莉"
+  ],
+  "loon_to_surge__蜻蜓FM去广告": [
+   "蜻蜓FM去广告",
+   "可莉"
+  ],
+  "loon_to_surge__行者户外去广告": [
+   "行者户外去广告",
+   "可莉"
+  ],
+  "loon_to_surge__触站去广告": [
+   "触站去广告",
+   "可莉"
+  ],
+  "loon_to_surge__豆瓣去广告": [
+   "豆瓣去广告",
+   "可莉"
+  ],
+  "loon_to_surge__豆瓣阅读去广告": [
+   "豆瓣阅读去广告",
+   "可莉"
+  ],
+  "loon_to_surge__贝壳找房去广告": [
+   "贝壳找房去广告",
+   "可莉"
+  ],
+  "loon_to_surge__财新去广告": [
+   "财新去广告",
+   "可莉"
+  ],
+  "loon_to_surge__起点读书去广告": [
+   "起点读书去广告",
+   "可莉"
+  ],
+  "loon_to_surge__超级课程表去广告": [
+   "超级课程表去广告",
+   "可莉"
+  ],
+  "loon_to_surge__车来了去广告": [
+   "车来了去广告",
+   "可莉"
+  ],
+  "loon_to_surge__转转去广告": [
+   "转转去广告",
+   "可莉"
+  ],
+  "loon_to_surge__迅雷去广告": [
+   "迅雷去广告",
+   "可莉"
+  ],
+  "loon_to_surge__配音秀去广告": [
+   "配音秀去广告",
+   "可莉"
+  ],
+  "loon_to_surge__酷安去广告": [
+   "酷安去广告",
+   "可莉"
+  ],
+  "loon_to_surge__酷我音乐去广告": [
+   "酷我音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__酷狗概念版去广告": [
+   "酷狗概念版去广告",
+   "可莉"
+  ],
+  "loon_to_surge__酷狗铃声去广告": [
+   "酷狗铃声去广告",
+   "可莉"
+  ],
+  "loon_to_surge__酷狗音乐去广告": [
+   "酷狗音乐去广告",
+   "可莉"
+  ],
+  "loon_to_surge__金十数据去广告": [
+   "金十数据去广告",
+   "可莉"
+  ],
+  "loon_to_surge__金山文档去广告": [
+   "金山文档去广告",
+   "可莉"
+  ],
+  "loon_to_surge__闪动校园去广告": [
+   "闪动校园去广告",
+   "可莉"
+  ],
+  "loon_to_surge__闲鱼去广告": [
+   "闲鱼去广告",
+   "可莉"
+  ],
+  "loon_to_surge__阅友去广告": [
+   "阅友去广告",
+   "可莉"
+  ],
+  "loon_to_surge__阿里云盘去广告": [
+   "阿里云盘去广告",
+   "可莉"
+  ],
+  "loon_to_surge__随手记去广告": [
+   "随手记去广告",
+   "可莉"
+  ],
+  "loon_to_surge__雪球去广告": [
+   "雪球去广告",
+   "可莉"
+  ],
+  "loon_to_surge__顺丰速运去广告": [
+   "顺丰速运去广告",
+   "可莉"
+  ],
+  "loon_to_surge__风鸟去广告": [
+   "风鸟去广告",
+   "可莉"
+  ],
+  "loon_to_surge__飞客去广告": [
+   "飞客去广告",
+   "可莉"
+  ],
+  "loon_to_surge__飞猪旅行去广告": [
+   "飞猪旅行去广告",
+   "可莉"
+  ],
+  "loon_to_surge__香港抖音去广告": [
+   "香港抖音去广告",
+   "可莉"
+  ],
+  "loon_to_surge__马克水印相机去广告": [
+   "马克水印相机去广告",
+   "可莉"
+  ],
+  "loon_to_surge__马蜂窝去广告": [
+   "马蜂窝去广告",
+   "可莉"
+  ],
+  "loon_to_surge__驾校一点通去广告": [
+   "驾校一点通去广告",
+   "可莉"
+  ],
+  "loon_to_surge__驾考宝典去广告": [
+   "驾考宝典去广告",
+   "可莉"
+  ],
+  "loon_to_surge__高德地图去广告": [
+   "高德地图去广告",
+   "可莉"
   ]
  },
  "problems": [
   {
-   "slug": "applenewsbilingual",
-   "name": "Hey News！",
-   "author": "Hey-sayiwanna",
-   "source": "https://son.zhiaon.top/m/applenewsbilingual.sgmodule",
+   "slug": "dns-split-cn",
+   "name": "国内外DNS分流",
+   "author": "zhiaon",
+   "source": "https://son.zhiaon.top/m/dns-split-cn.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
-    "PARAM_DOUBLE_BRACE"
+    "DOH_HOST_IPV6"
    ],
    "changes": [
-    "{{繁体中文}} -> {{{繁体中文}}}",
-    "{{翻译引擎}} -> {{{翻译引擎}}}",
-    "{{翻译出口策略}} -> {{{翻译出口策略}}}",
-    "{{译文样式}} -> {{{译文样式}}}"
+    "DoH Host 映射移除 IPv6 地址（dns.alidns.com）"
    ],
    "status": "FIXED",
    "errors": [],
-   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/applenewsbilingual.fixed.sgmodule",
-   "path": "fixed/auto/applenewsbilingual.fixed.sgmodule"
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/dns-split-cn.fixed.sgmodule",
+   "path": "fixed/auto/dns-split-cn.fixed.sgmodule"
   },
   {
    "slug": "blockads-2",
    "name": "广告拦截&净化合集",
    "author": "奶思",
    "source": "https://son.zhiaon.top/m/blockads-2.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
@@ -7533,6 +8572,9 @@
    "name": "百度贴吧去广告",
    "author": "Kefat",
    "source": "https://son.zhiaon.top/m/module-34.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
@@ -7549,6 +8591,9 @@
    "name": "网易云音乐",
    "author": "奶思",
    "source": "https://son.zhiaon.top/m/neteasecloudmusic.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
@@ -7574,6 +8619,9 @@
    "name": "哔哩哔哩",
    "author": "奶思",
    "source": "https://son.zhiaon.top/m/bilibili-4.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_SINGLE_BRACE"
    ],
@@ -7593,6 +8641,9 @@
    "name": "AD ByeBye+ 2.x",
    "author": "@hututu0 & Everyone in the community",
    "source": "https://son.zhiaon.top/m/all-in-one-2-x.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
@@ -7609,6 +8660,9 @@
    "name": "毒奶特供(2026年12月01日更新)",
    "author": "elnfnoosm",
    "source": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "LOON_URL_HEADER"
    ],
@@ -7625,6 +8679,9 @@
    "name": "🍟 Fries: 🌐 DNS enhanced",
    "author": "VirgilClyne",
    "source": "https://son.zhiaon.top/m/dns-2.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "DOH_HOST_IPV6"
    ],
@@ -7641,6 +8698,9 @@
    "name": "🍟 Fries: 🌐 DNS enhanced β",
    "author": "VirgilClyne",
    "source": "https://son.zhiaon.top/m/dns-beta.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "DOH_HOST_IPV6"
    ],
@@ -7657,6 +8717,9 @@
    "name": "AppRemoveAds",
    "author": "gys619",
    "source": "https://son.zhiaon.top/m/appremoveads.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_SINGLE_BRACE",
     "PARAM_UNDECLARED"
@@ -7677,6 +8740,9 @@
    "name": "[Sukka] Local DNS Mapping",
    "author": "BlackSpacee",
    "source": "https://son.zhiaon.top/m/local-dns-mapping.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "DOH_HOST_IPV6"
    ],
@@ -7693,6 +8759,9 @@
    "name": "GeneralSettings",
    "author": "gys619",
    "source": "https://son.zhiaon.top/m/generalsettings.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "DOH_HOST_IPV6"
    ],
@@ -7709,6 +8778,9 @@
    "name": "VidHub替换user-agent",
    "author": "anyehttp",
    "source": "https://son.zhiaon.top/m/vidhub-user-agent.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
@@ -7726,6 +8798,9 @@
    "name": "YouTube去广告",
    "author": "Maasea",
    "source": "https://son.zhiaon.top/m/youtubead.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
@@ -7742,6 +8817,9 @@
    "name": "网络接口信息",
    "author": "@xream https://t.me/zhetengsha",
    "source": "https://son.zhiaon.top/m/interface-info-ncompact.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_HARDCODED"
    ],
@@ -7759,6 +8837,9 @@
    "name": "流媒体解锁检测",
    "author": "Rabbit-Spec",
    "source": "https://son.zhiaon.top/m/stream-all.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_UNDECLARED"
    ],
@@ -7775,6 +8856,9 @@
    "name": "网络接口信息",
    "author": "@xream https://t.me/zhetengsha",
    "source": "https://son.zhiaon.top/m/interface-info-normal.sgmodule",
+   "sources": [
+    "son"
+   ],
    "original_errors": [
     "PARAM_HARDCODED"
    ],
@@ -7787,5 +8871,26 @@
    "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/interface-info-normal.fixed.sgmodule",
    "path": "fixed/auto/interface-info-normal.fixed.sgmodule"
   }
- ]
+ ],
+ "sources": {
+  "son": {
+   "label": "son.zhiaon.top",
+   "total": 1865,
+   "ok": 1836,
+   "fixed": 17,
+   "fail": 0,
+   "templates": 12,
+   "unknown": 0
+  },
+  "loon_to_surge": {
+   "label": "可莉转换",
+   "total": 263,
+   "ok": 3,
+   "fixed": 0,
+   "fail": 0,
+   "templates": 0,
+   "unknown": 260
+  }
+ },
+ "source_errors": []
 }
