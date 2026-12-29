@@ -7,7 +7,7 @@
   "review": [],
   "source": "applenewsbilingual",
   "status": "OK",
-  "updated_at": "2026-12-28 08:50"
+  "updated_at": "2026-12-29 08:49"
  },
  "interface-info-ncompact": {
   "changes": [
@@ -20,7 +20,7 @@
   "review": [],
   "source": "interface-info-ncompact",
   "status": "FIXED",
-  "updated_at": "2026-12-28 08:50"
+  "updated_at": "2026-12-29 08:49"
  },
  "interface-info-normal": {
   "changes": [
@@ -33,7 +33,7 @@
   "review": [],
   "source": "interface-info-normal",
   "status": "FIXED",
-  "updated_at": "2026-12-28 08:50"
+  "updated_at": "2026-12-29 08:49"
  },
  "taobao-2": {
   "changes": [],
@@ -43,7 +43,7 @@
   "review": [],
   "source": "https://son.zhiaon.top/m/taobao-2.sgmodule",
   "status": "OK",
-  "updated_at": "2026-12-28 08:50"
+  "updated_at": "2026-12-29 08:49"
  },
  "vidhub-user-agent": {
   "changes": [
@@ -56,6 +56,6 @@
   "review": [],
   "source": "vidhub-user-agent",
   "status": "FIXED",
-  "updated_at": "2026-12-28 08:50"
+  "updated_at": "2026-12-29 08:49"
  }
 }
