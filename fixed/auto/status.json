@@ -1,8 +1,36 @@
 {
- "checked_at": "2026-12-28 14:18",
- "total": 2128,
- "ok": 1839,
+ "checked_at": "2026-12-29 17:26",
+ "total": 2717,
+ "ok": 1921,
  "modules": {
+  "iringo-tvkit-rewrite": [
+   " iRingo: 📺 TVKit (Rewrite)",
+   "VirgilClyne"
+  ],
+  "iringo-tv": [
+   " iRingo: 📺 TVKit",
+   "VirgilClyne"
+  ],
+  "dns-4": [
+   "DNS映射分流",
+   "ConsHorGod"
+  ],
+  "jdpure": [
+   "Hey京东！",
+   "Hey-sayiwanna"
+  ],
+  "iringo-weatherkit": [
+   " iRingo: 🌤 WeatherKit",
+   "VirgilClyne"
+  ],
+  "geocaching-helper": [
+   "Geocaching 助手",
+   "FoKit"
+  ],
+  "module-40": [
+   "自用去广告合集",
+   "#!category=去广告"
+  ],
   "httpdns": [
    "[顶部]HTTPDNS拦截器",
    "Servant9527"
@@ -10,10 +38,6 @@
   "nodeseek-checkin": [
    "NodeSeek签到",
    "zhiaon"
-  ],
-  "module-40": [
-   "自用去广告合集",
-   "#!category=去广告"
   ],
   "zhangshangjingcai": [
    "掌上京彩",
@@ -74,10 +98,6 @@
   "bilibili-10": [
    "哔哩哔哩合集",
    "Servant9527"
-  ],
-  "dns-4": [
-   "DNS映射分流",
-   "ConsHorGod"
   ],
   "xianyupure": [
    "Hey闲鱼！",
@@ -1815,10 +1835,6 @@
    "Hey拼多多！",
    "Hey-sayiwanna"
   ],
-  "jdpure": [
-   "Hey京东！",
-   "Hey-sayiwanna"
-  ],
   "siri-llm": [
    "Siri 大模型",
    "baby"
@@ -1834,10 +1850,6 @@
   "weibo-4": [
    "微博去广告&净化",
    "奶思"
-  ],
-  "iringo-tv": [
-   " iRingo: 📺 TVKit",
-   "VirgilClyne"
   ],
   "dualsubs-spotify": [
    "🍿️ DualSubs: 🎵 Spotify",
@@ -5247,10 +5259,6 @@
    " iRingo: ⭕ Siri",
    "VirgilClyne"
   ],
-  "iringo-weatherkit": [
-   " iRingo: 🌤 WeatherKit",
-   "VirgilClyne"
-  ],
   "worldcup-surge": [
    "世界杯赛程",
    "vfelix7"
@@ -5721,10 +5729,6 @@
   ],
   "get-jd-wskey": [
    "京东 WSKEY",
-   "FoKit"
-  ],
-  "geocaching-helper": [
-   "Geocaching 助手",
    "FoKit"
   ],
   "dualsubs-youtube-mitm": [
@@ -7475,6 +7479,338 @@
    "Sub-Store",
    "Peng-YM"
   ],
+  "yisaings__10010__10010NoAds": [
+   "中国联通精简",
+   "yisaings"
+  ],
+  "yisaings__10010__Get-10010-Cookie": [
+   "联通Cookie获取",
+   "yisaings"
+  ],
+  "yisaings__115__115": [
+   "115签到",
+   "yisaings"
+  ],
+  "yisaings__aliyundrive__aliyundrive": [
+   "阿里云盘精简",
+   "yisaings"
+  ],
+  "yisaings__baidumap__baidumap": [
+   "百度地图精简",
+   "yisaings"
+  ],
+  "yisaings__baidupan__baidupan": [
+   "百度网盘精简",
+   "yisaings"
+  ],
+  "yisaings__bilibili__Fuck-jianfang": [
+   "哔哩哔哩茧房",
+   "yisaings"
+  ],
+  "yisaings__bilibili__bilibili": [
+   "哔哩哔哩精简",
+   "yisaings"
+  ],
+  "yisaings__cqrcb__cqrcb": [
+   "重庆农商行精简",
+   "yisaings"
+  ],
+  "yisaings__ctrip__ctrip": [
+   "携程去广告",
+   "yisaings"
+  ],
+  "yisaings__dian115__dian115": [
+   "dian115签到",
+   "yisaings"
+  ],
+  "yisaings__didi__didi": [
+   "滴滴精简",
+   "yisaings"
+  ],
+  "yisaings__gaode__gaode": [
+   "高德精简",
+   "yisaings"
+  ],
+  "yisaings__holivator__holivator": [
+   "Holivator 自动签到",
+   "yisaings"
+  ],
+  "yisaings__loopback__loopback": [
+   "Local Device Loopback",
+   "yisaings"
+  ],
+  "yisaings__manmanbuy__manmanbuy": [
+   "慢慢买去红包弹窗",
+   "yisaings"
+  ],
+  "yisaings__netease__netease-gateway": [
+   "网易云畅听",
+   "yisaings"
+  ],
+  "yisaings__nodeseek__NodeSeekDailyBonus": [
+   "NodeSeek签到",
+   "yisaings"
+  ],
+  "yisaings__qqmusic__qqmusic": [
+   "QQ音乐去广告",
+   "yisaings"
+  ],
+  "yisaings__skyworth__skyworth-lite": [
+   "创维智慧云精简",
+   "yisaings"
+  ],
+  "yisaings__skyworth__skyworth": [
+   "创维云精简",
+   "yisaings"
+  ],
+  "yisaings__smzdm__smzdm": [
+   "什么值得买去红包",
+   "yisaings"
+  ],
+  "yisaings__tianyiyunpan__tianyiyunpan": [
+   "天翼云盘精简",
+   "yisaings"
+  ],
+  "yisaings__tieba__tieba": [
+   "百度贴吧精简",
+   "yisaings"
+  ],
+  "yisaings__umetrip__umetrip": [
+   "航旅纵横精简",
+   "yisaings"
+  ],
+  "yisaings__wannianli__wannianli": [
+   "万年历精简",
+   "yisaings"
+  ],
+  "yisaings__weibo__weibo": [
+   "微博去广告",
+   "yisaings"
+  ],
+  "yisaings__wopan__wopan": [
+   "WoPan Token 抓取",
+   "yisaings"
+  ],
+  "yisaings__woyunpan__woyunpan": [
+   "联通云盘精简",
+   "yisaings"
+  ],
+  "yisaings__wps__wps": [
+   "WPS去推广",
+   "yisaings"
+  ],
+  "yisaings__xcurrency__xcurrency": [
+   "极简汇率 VIP Mock",
+   "yisaings"
+  ],
+  "yisaings__xiaodu__xiaodu": [
+   "小度精简",
+   "yisaings"
+  ],
+  "yisaings__xiaomispeaker__xiaomispeaker": [
+   "小米音箱去广告",
+   "yisaings"
+  ],
+  "yisaings__yingshiyun__yingshiyun": [
+   "萤石云视频精简",
+   "yisaings"
+  ],
+  "yisaings__yuchangxing__yuchangxing": [
+   "渝畅行精简",
+   "yisaings"
+  ],
+  "yisaings__zhihu__zhihu": [
+   "知乎精简",
+   "yisaings"
+  ],
+  "forest__Module__ABCSplash": [
+   "农业银行去开屏广告",
+   "ForestofTime"
+  ],
+  "forest__Module__AmapAds": [
+   "高德地图广告净化",
+   "可莉 / RuCu6 / ddgksf2013 / ForestofTime"
+  ],
+  "forest__Module__BaiduNetDisk": [
+   "百度网盘去广告",
+   "ddgksf2013 / ForestofTime Surge 原生整理"
+  ],
+  "forest__Module__CCBLife": [
+   "建行生活去广告",
+   "ForestofTime"
+  ],
+  "forest__Module__CMCCHebaoCapture": [
+   "和包悦看凭据抓取（Tailnet 同步）",
+   "ForestofTime"
+  ],
+  "forest__Module__CMCCMiniCapture": [
+   "中国移动心愿金凭据抓取（Tailnet 同步）",
+   "ForestofTime"
+  ],
+  "forest__Module__CMCCSmsCode": [
+   "中国移动 短信码落码",
+   "ForestofTime"
+  ],
+  "forest__Module__CMCCYdypCapture": [
+   "移动云盘凭据自动同步",
+   "ForestofTime"
+  ],
+  "forest__Module__CainiaoMiniProgram": [
+   "菜鸟淘宝小程序去广告",
+   "ForestofTime"
+  ],
+  "forest__Module__CaoCaoTravel": [
+   "曹操出行去广告",
+   "Sliverkiss / ForestofTime Surge 原生整理"
+  ],
+  "forest__Module__ChinaMobile": [
+   "中国移动去广告",
+   "Yuheng0101 / RuCu6 / ForestofTime"
+  ],
+  "forest__Module__ChinaMobileSplash": [
+   "中国移动仅去开屏",
+   "RuCu6（匹配规则） / ForestofTime"
+  ],
+  "forest__Module__ChinaMobileTag36": [
+   "中国移动 · 纯净版（Tag36）",
+   "Tag36 / ZenMoFiShi / ForestofTime"
+  ],
+  "forest__Module__Didichuxing": [
+   "滴滴出行去广告",
+   "QingRex / ZenmoFeiShi / ForestofTime"
+  ],
+  "forest__Module__GoofishAds": [
+   "闲鱼去广告",
+   "ddgksf2013 / ForestofTime Surge 原生转换"
+  ],
+  "forest__Module__GoogleRewrite": [
+   "Google Rewrite",
+   "ForestofTime"
+  ],
+  "forest__Module__HQYCCapture": [
+   "环球运营球票据抓取（Tailnet 同步）",
+   "ForestofTime"
+  ],
+  "forest__Module__ICBCLife": [
+   "工银e生活 App 去开屏广告",
+   "ForestofTime"
+  ],
+  "forest__Module__ICBCLifeMiniProgram": [
+   "工银e生活微信小程序去开屏",
+   "ForestofTime"
+  ],
+  "forest__Module__JDFinance": [
+   "京东金融去开屏",
+   "zirawell / 奶思 / ForestofTime Surge 原生整理"
+  ],
+  "forest__Module__JingdongAds": [
+   "京东 · JDPure 首页开关",
+   "Hey-sayiwanna"
+  ],
+  "forest__Module__MeiYou-Extra-AdBlock": [
+   "MeiYou Extra AdBlock (HAR-based)",
+   "codex"
+  ],
+  "forest__Module__MeituanAds": [
+   "美团去广告",
+   "MeChenCC / fmz200 / ForestofTime Surge 原生整理"
+  ],
+  "forest__Module__NetEaseCookieCapture": [
+   "网易云云贝凭据抓取（Tailnet 同步）",
+   "ForestofTime"
+  ],
+  "forest__Module__PinduoduoNative": [
+   "拼多多去广告（QingRex 原生兼容）",
+   "ForestofTime"
+  ],
+  "forest__Module__PinduoduoTitanExperiment": [
+   "拼多多 Titan 对照测试",
+   "ForestofTime, ZenmoFeiShi（QX 目标来源）"
+  ],
+  "forest__Module__PuPuSupermarket": [
+   "朴朴超市去广告",
+   "奶思(原) / ForestofTime Surge 转换"
+  ],
+  "forest__Module__Qidian_Ad2": [
+   "起点读书去广告（iOS 修复版）",
+   "app2smile, luestr(可莉🅥), ForestofTime, iOS-fixed"
+  ],
+  "forest__Module__QuarkAdSdkRetryStormBlock": [
+   "夸克长连接 Real-IP 防孤儿",
+   "ForestofTime"
+  ],
+  "forest__Module__QuarkCookieCapture": [
+   "夸克 Cookie 自动同步青龙",
+   "ForestofTime"
+  ],
+  "forest__Module__QuarkMultiAccountCookie": [
+   "夸克多账号Cookie捕获",
+   "ForestofTime"
+  ],
+  "forest__Module__QunarAds": [
+   "去哪儿去开屏",
+   "ForestofTime, fmz200"
+  ],
+  "forest__Module__SMZDMCookieCapture": [
+   "什么值得买 Cookie 自动同步",
+   "ForestofTime"
+  ],
+  "forest__Module__SuperDeer": [
+   "超鹿运动去开屏广告",
+   "ForestofTime"
+  ],
+  "forest__Module__TaobaoAds": [
+   "淘宝广告净化",
+   "RuCu6 / 树先生 / zirawell / ForestofTime Surge 原生整理"
+  ],
+  "forest__Module__Telegram-DC": [
+   "Telegram 优选 IP 覆盖",
+   "ForestofTime"
+  ],
+  "forest__Module__XHS": [
+   "去广告｜小红书",
+   "ForestofTime"
+  ],
+  "forest__Module__XimalayaAds": [
+   "喜马拉雅净化（金币兼容）",
+   "ddgksf2013 / 奶思 / ForestofTime"
+  ],
+  "forest__Module__ZhiHu": [
+   "去广告｜知乎",
+   "ForestofTime"
+  ],
+  "forest__Module__jf": [
+   "京粉去广告",
+   "ForestofTime"
+  ],
+  "forest__Module__panel__Flush-DNS": [
+   "Flush DNS",
+   "ForestofTime"
+  ],
+  "forest__Module__sams": [
+   "山姆会员商店 App 去开屏广告",
+   "ForestofTime"
+  ],
+  "forest__Module__xysh": [
+   "兴业生活去广告",
+   "ForestofTime"
+  ],
+  "forest__Module__yj": [
+   "易捷加油广告拦截",
+   "ForestofTime"
+  ],
+  "forest__Task__FallbackRules": [
+   "兜底规则学习",
+   "ForestofTime"
+  ],
+  "forest__Task__Task": [
+   "定时任务",
+   "ForestofTime"
+  ],
+  "forest__modules__didi-adblock": [
+   "滴滴开屏/弹窗去广告（精简版）",
+   "@lingyun_29 · 小龙虾"
+  ],
   "loon_to_surge__1.1.1.1配置管理": [
    "1.1.1.1配置管理",
    "可莉"
@@ -8514,6 +8850,2026 @@
   "loon_to_surge__高德地图去广告": [
    "高德地图去广告",
    "可莉"
+  ],
+  "loonkiss__1.1.1.1配置管理": [
+   "1.1.1.1配置管理",
+   "QingRex"
+  ],
+  "loonkiss__12306去广告": [
+   "12306去广告",
+   "QingRex"
+  ],
+  "loonkiss__123云盘去广告": [
+   "123云盘去广告",
+   "QingRex"
+  ],
+  "loonkiss__360摄像机去广告": [
+   "360摄像机去广告",
+   "QingRex"
+  ],
+  "loonkiss__360智慧生活去广告": [
+   "360智慧生活去广告",
+   "QingRex"
+  ],
+  "loonkiss__555电影去广告": [
+   "555电影去广告",
+   "QingRex"
+  ],
+  "loonkiss__B612咔叽去广告": [
+   "B612咔叽去广告",
+   "QingRex"
+  ],
+  "loonkiss__Beta__1.1.1.1配置管理.beta": [
+   "1.1.1.1配置管理.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__12306去广告.beta": [
+   "12306去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__123云盘去广告.beta": [
+   "123云盘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__360摄像机去广告.beta": [
+   "360摄像机去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__360智慧生活去广告.beta": [
+   "360智慧生活去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__555电影去广告.beta": [
+   "555电影去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__B612咔叽去广告.beta": [
+   "B612咔叽去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__CC直播去广告.beta": [
+   "CC直播去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__DNS防泄露.beta": [
+   "DNS防泄露.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__DREAME去广告.beta": [
+   "DREAME去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Dlabel云标签去广告.beta": [
+   "Dlabel云标签去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__ECOVACS HOME去广告.beta": [
+   "ECOVACS HOME去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Fileball网盘挂载.beta": [
+   "Fileball网盘挂载.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Foodie去广告.beta": [
+   "Foodie去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Google搜索重定向.beta": [
+   "Google搜索重定向.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Google重定向.beta": [
+   "Google重定向.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__HTTPDNS拦截器.beta": [
+   "HTTPDNS拦截器.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__IPA工具箱助手.beta": [
+   "IPA工具箱助手.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__IT之家去广告.beta": [
+   "IT之家去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Jump去广告.beta": [
+   "Jump去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__KOOK去广告.beta": [
+   "KOOK去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Keep去广告.beta": [
+   "Keep去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Line去广告.beta": [
+   "Line去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__QQ音乐去广告.beta": [
+   "QQ音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__RQrun去广告.beta": [
+   "RQrun去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Reddit去广告.beta": [
+   "Reddit去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__ReelShort去广告.beta": [
+   "ReelShort去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Roborock去广告.beta": [
+   "Roborock去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Soul去广告.beta": [
+   "Soul去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Spotify去广告.beta": [
+   "Spotify去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Spotify歌词增强.beta": [
+   "Spotify歌词增强.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Spotify歌词翻译.beta": [
+   "Spotify歌词翻译.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__TeraBox去广告.beta": [
+   "TeraBox去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__TikTok多地区解锁.beta": [
+   "TikTok多地区解锁.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__TubeMax去广告.beta": [
+   "TubeMax去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__Uki去广告.beta": [
+   "Uki去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__VVebo时间线修复.beta": [
+   "VVebo时间线修复.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__WPS每日签到.beta": [
+   "WPS每日签到.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__YY去广告.beta": [
+   "YY去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__YY语音去广告.beta": [
+   "YY语音去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__YouTube翻译.beta": [
+   "YouTube翻译.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__ZAKER去广告.beta": [
+   "ZAKER去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__一刻相册去广告.beta": [
+   "一刻相册去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__一甜相机去广告.beta": [
+   "一甜相机去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__七猫小说去广告.beta": [
+   "七猫小说去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__下厨房去广告.beta": [
+   "下厨房去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__中华万年历去广告.beta": [
+   "中华万年历去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__中国人保去广告.beta": [
+   "中国人保去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__中国移动云盘去广告.beta": [
+   "中国移动云盘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__丰巢去广告.beta": [
+   "丰巢去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__乐播投屏去广告.beta": [
+   "乐播投屏去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__书旗小说去广告.beta": [
+   "书旗小说去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__书香门第每日签到.beta": [
+   "书香门第每日签到.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__云闪付去广告.beta": [
+   "云闪付去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__云鲸智能去广告.beta": [
+   "云鲸智能去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__京东去广告.beta": [
+   "京东去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__京东外卖去广告.beta": [
+   "京东外卖去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__京东比价.beta": [
+   "京东比价.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__什么值得买去广告.beta": [
+   "什么值得买去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__优酷视频去广告.beta": [
+   "优酷视频去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__健康160去广告.beta": [
+   "健康160去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__全民K歌去广告.beta": [
+   "全民K歌去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__前程无忧去广告.beta": [
+   "前程无忧去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__剑网三无界去广告.beta": [
+   "剑网三无界去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__医考帮去广告.beta": [
+   "医考帮去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__叮咚买菜去广告.beta": [
+   "叮咚买菜去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__可莉广告过滤器.beta": [
+   "可莉广告过滤器.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__向日葵去广告.beta": [
+   "向日葵去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__启信宝去广告.beta": [
+   "启信宝去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__哔哩哔哩去广告.beta": [
+   "哔哩哔哩去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__哔哩哔哩漫画去广告.beta": [
+   "哔哩哔哩漫画去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__喜马拉雅去广告.beta": [
+   "喜马拉雅去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__图怪兽去广告.beta": [
+   "图怪兽去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__堆糖去广告.beta": [
+   "堆糖去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__墨迹天气去广告.beta": [
+   "墨迹天气去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__大麦去广告.beta": [
+   "大麦去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__夸克去广告.beta": [
+   "夸克去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__夸克扫描王去广告.beta": [
+   "夸克扫描王去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__威锋去广告.beta": [
+   "威锋去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__宝宝树孕育去广告.beta": [
+   "宝宝树孕育去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小喵看书去广告.beta": [
+   "小喵看书去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小宇宙去广告.beta": [
+   "小宇宙去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小店掌柜去广告.beta": [
+   "小店掌柜去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小桔充电去广告.beta": [
+   "小桔充电去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小米音箱去广告.beta": [
+   "小米音箱去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小红书去广告.beta": [
+   "小红书去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小蚕霸王餐去广告.beta": [
+   "小蚕霸王餐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小象超市去广告.beta": [
+   "小象超市去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__小黑盒去广告.beta": [
+   "小黑盒去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__帆书去广告.beta": [
+   "帆书去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__广告平台拦截器.beta": [
+   "广告平台拦截器.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__库街区去广告.beta": [
+   "库街区去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__彩云天气去广告.beta": [
+   "彩云天气去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__得物去广告.beta": [
+   "得物去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__得间小说去广告.beta": [
+   "得间小说去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微信公众号去广告.beta": [
+   "微信公众号去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微信外部链接解锁.beta": [
+   "微信外部链接解锁.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微信小程序去广告.beta": [
+   "微信小程序去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微博去广告.beta": [
+   "微博去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微博国际版去广告.beta": [
+   "微博国际版去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微博轻享版去广告.beta": [
+   "微博轻享版去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__微脉圈去广告.beta": [
+   "微脉圈去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快对去广告.beta": [
+   "快对去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快影去广告.beta": [
+   "快影去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快手去广告.beta": [
+   "快手去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快捷搜索.beta": [
+   "快捷搜索.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快看漫画去广告.beta": [
+   "快看漫画去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__快递100去广告.beta": [
+   "快递100去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__成分喵去广告.beta": [
+   "成分喵去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__拦截HTTPDNS.beta": [
+   "拦截HTTPDNS.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__拼多多去广告.beta": [
+   "拼多多去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__挖财记账去广告.beta": [
+   "挖财记账去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__掌上无畏契约去广告.beta": [
+   "掌上无畏契约去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__掌上穿越火线去广告.beta": [
+   "掌上穿越火线去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__掌上英雄联盟去广告.beta": [
+   "掌上英雄联盟去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__掌阅去广告.beta": [
+   "掌阅去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__推栏去广告.beta": [
+   "推栏去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__收银通商户端去广告.beta": [
+   "收银通商户端去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__数字心动去广告.beta": [
+   "数字心动去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__斗鱼去广告.beta": [
+   "斗鱼去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__无他相机去广告.beta": [
+   "无他相机去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__智慧苏州去广告.beta": [
+   "智慧苏州去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__智联招聘去广告.beta": [
+   "智联招聘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__最右去广告.beta": [
+   "最右去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__有道云笔记去广告.beta": [
+   "有道云笔记去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__有道翻译官去广告.beta": [
+   "有道翻译官去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__朴朴超市去广告.beta": [
+   "朴朴超市去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__比特球云盘去广告.beta": [
+   "比特球云盘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__汽水音乐去广告.beta": [
+   "汽水音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__汽车之家去广告.beta": [
+   "汽车之家去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__波点音乐去广告.beta": [
+   "波点音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__淘宝去广告.beta": [
+   "淘宝去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__淘票票去广告.beta": [
+   "淘票票去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__滴滴出行去广告.beta": [
+   "滴滴出行去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__滴答出行去广告.beta": [
+   "滴答出行去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__漫客栈去广告.beta": [
+   "漫客栈去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__爱企查去广告.beta": [
+   "爱企查去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__爱奇艺去广告.beta": [
+   "爱奇艺去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__爱奇艺视频去广告.beta": [
+   "爱奇艺视频去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__猫耳FM去广告.beta": [
+   "猫耳FM去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__王者营地去广告.beta": [
+   "王者营地去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__瑞幸咖啡去广告.beta": [
+   "瑞幸咖啡去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__番茄小说去广告.beta": [
+   "番茄小说去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度地图去广告.beta": [
+   "百度地图去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度搜索网页去广告.beta": [
+   "百度搜索网页去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度文库去广告.beta": [
+   "百度文库去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度网盘去广告.beta": [
+   "百度网盘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度网页去广告.beta": [
+   "百度网页去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度贴吧去广告.beta": [
+   "百度贴吧去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__百度输入法去广告.beta": [
+   "百度输入法去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__皮皮虾去广告.beta": [
+   "皮皮虾去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__盖得排行去广告.beta": [
+   "盖得排行去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__省钱快报去广告.beta": [
+   "省钱快报去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__知乎去广告.beta": [
+   "知乎去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__知识星球去水印.beta": [
+   "知识星球去水印.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__磁力宅播放器去广告.beta": [
+   "磁力宅播放器去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__稿定设计去广告.beta": [
+   "稿定设计去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__米游社去广告.beta": [
+   "米游社去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__粉笔去广告.beta": [
+   "粉笔去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__纵横小说去广告.beta": [
+   "纵横小说去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__网易云音乐去广告.beta": [
+   "网易云音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__网易大神去广告.beta": [
+   "网易大神去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__网易新闻去广告.beta": [
+   "网易新闻去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__网易有道词典去广告.beta": [
+   "网易有道词典去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__网易邮箱大师去广告.beta": [
+   "网易邮箱大师去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__美丽修行去广告.beta": [
+   "美丽修行去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__美图秀秀去广告.beta": [
+   "美图秀秀去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__美柚去广告.beta": [
+   "美柚去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__美颜相机去广告.beta": [
+   "美颜相机去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__美食杰去广告.beta": [
+   "美食杰去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__胖乖生活去广告.beta": [
+   "胖乖生活去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__脉脉去广告.beta": [
+   "脉脉去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__腾讯文档去广告.beta": [
+   "腾讯文档去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__腾讯视频去广告.beta": [
+   "腾讯视频去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__自动加入TF.beta": [
+   "自动加入TF.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__航旅纵横去广告.beta": [
+   "航旅纵横去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__芒果TV去广告.beta": [
+   "芒果TV去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__菜鸟去广告.beta": [
+   "菜鸟去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__萌娘百科去广告.beta": [
+   "萌娘百科去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__萝卜快跑去广告.beta": [
+   "萝卜快跑去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__萤石云视频去广告.beta": [
+   "萤石云视频去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__薄荷健康去广告.beta": [
+   "薄荷健康去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__虎扑去广告.beta": [
+   "虎扑去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__蜻蜓FM去广告.beta": [
+   "蜻蜓FM去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__触站去广告.beta": [
+   "触站去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__豆瓣去广告.beta": [
+   "豆瓣去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__豆瓣阅读去广告.beta": [
+   "豆瓣阅读去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__贝壳找房去广告.beta": [
+   "贝壳找房去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__财新去广告.beta": [
+   "财新去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__贴吧去广告.beta": [
+   "贴吧去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__起点读书去广告.beta": [
+   "起点读书去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__转转去广告.beta": [
+   "转转去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__迅雷去广告.beta": [
+   "迅雷去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__配音秀去广告.beta": [
+   "配音秀去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__酷安去广告.beta": [
+   "酷安去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__酷我音乐去广告.beta": [
+   "酷我音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__酷狗概念版去广告.beta": [
+   "酷狗概念版去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__酷狗铃声去广告.beta": [
+   "酷狗铃声去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__酷狗音乐去广告.beta": [
+   "酷狗音乐去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__金山文档去广告.beta": [
+   "金山文档去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__闲鱼去广告.beta": [
+   "闲鱼去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__阅友去广告.beta": [
+   "阅友去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__阿里云盘去广告.beta": [
+   "阿里云盘去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__随手记去广告.beta": [
+   "随手记去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__雪球去广告.beta": [
+   "雪球去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__顺丰速运去广告.beta": [
+   "顺丰速运去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__风鸟去广告.beta": [
+   "风鸟去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__飞客去广告.beta": [
+   "飞客去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__飞猪旅行去广告.beta": [
+   "飞猪旅行去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__香港抖音去广告.beta": [
+   "香港抖音去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__马蜂窝去广告.beta": [
+   "马蜂窝去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__驾校一点通去广告.beta": [
+   "驾校一点通去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__驾考宝典去广告.beta": [
+   "驾考宝典去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__Beta__高德地图去广告.beta": [
+   "高德地图去广告.beta",
+   "QingRex"
+  ],
+  "loonkiss__CC直播去广告": [
+   "CC直播去广告",
+   "QingRex"
+  ],
+  "loonkiss__DNS防泄露": [
+   "DNS防泄露",
+   "QingRex"
+  ],
+  "loonkiss__DREAME去广告": [
+   "DREAME去广告",
+   "QingRex"
+  ],
+  "loonkiss__Dlabel云标签去广告": [
+   "Dlabel云标签去广告",
+   "QingRex"
+  ],
+  "loonkiss__ECOVACS HOME去广告": [
+   "ECOVACS HOME去广告",
+   "QingRex"
+  ],
+  "loonkiss__Fileball网盘挂载": [
+   "Fileball网盘挂载",
+   "QingRex"
+  ],
+  "loonkiss__Foodie去广告": [
+   "Foodie去广告",
+   "QingRex"
+  ],
+  "loonkiss__Google搜索重定向": [
+   "Google搜索重定向",
+   "QingRex"
+  ],
+  "loonkiss__Google重定向": [
+   "Google重定向",
+   "QingRex"
+  ],
+  "loonkiss__HTTPDNS拦截器": [
+   "HTTPDNS拦截器",
+   "QingRex"
+  ],
+  "loonkiss__IPA工具箱助手": [
+   "IPA工具箱助手",
+   "QingRex"
+  ],
+  "loonkiss__IT之家去广告": [
+   "IT之家去广告",
+   "QingRex"
+  ],
+  "loonkiss__Jump去广告": [
+   "Jump去广告",
+   "QingRex"
+  ],
+  "loonkiss__KOOK去广告": [
+   "KOOK去广告",
+   "QingRex"
+  ],
+  "loonkiss__Keep去广告": [
+   "Keep去广告",
+   "QingRex"
+  ],
+  "loonkiss__Line去广告": [
+   "Line去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__1.1.1.1配置管理.official": [
+   "1.1.1.1配置管理.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Bilibili Helper.official": [
+   "Bilibili Helper.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Follow每日签到": [
+   "Follow每日签到",
+   "QingRex"
+  ],
+  "loonkiss__Official__GPT 可用检测-无 WARP.official": [
+   "GPT 可用检测-无 WARP.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__GPT 可用检测.official": [
+   "GPT 可用检测.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Keep 去广告.official": [
+   "Keep 去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Reddit 去广告": [
+   "Reddit 去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__SDGun 社区 Tablet 访问": [
+   "SDGun 社区 Tablet 访问",
+   "QingRex"
+  ],
+  "loonkiss__Official__SDGun 社区去广告": [
+   "SDGun 社区去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__Spotify Plus.official": [
+   "Spotify Plus.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Surge 启动时长.official": [
+   "Surge 启动时长.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__VPS 流量信息.official": [
+   "VPS 流量信息.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__YouTube去广告[Maasea].official": [
+   "YouTube去广告[Maasea].official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Youtube (Music) Enhance.official": [
+   "Youtube (Music) Enhance.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__Youtube 去广告 (不去贴片).official": [
+   "Youtube 去广告 (不去贴片).official",
+   "QingRex"
+  ],
+  "loonkiss__Official__bilibili去广告.official": [
+   "bilibili去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__⭐️ BoxJs.official": [
+   "⭐️ BoxJs.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__⭐️ Script Hub.official": [
+   "⭐️ Script Hub.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__⭐️ Sub-Store.official": [
+   "⭐️ Sub-Store.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__中国联通去广告": [
+   "中国联通去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__催眠大师去广告": [
+   "催眠大师去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__刺猬猫去广告": [
+   "刺猬猫去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__哔哩哔哩去广告.official": [
+   "哔哩哔哩去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__哔哩漫画抢券.official": [
+   "哔哩漫画抢券.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__哔哩漫画签到.official": [
+   "哔哩漫画签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__大众评球去广告": [
+   "大众评球去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__实时油价面板.official": [
+   "实时油价面板.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__将推特用户转换成RSS订阅.official": [
+   "将推特用户转换成RSS订阅.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__小爱音箱去广告": [
+   "小爱音箱去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__小程序和应用懒人去广告合集.official": [
+   "小程序和应用懒人去广告合集.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__巴哈姆特签到.official": [
+   "巴哈姆特签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__广告联盟.official": [
+   "广告联盟.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__微信专项优化.official": [
+   "微信专项优化.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__微信阅读精简.official": [
+   "微信阅读精简.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__快看漫画签到.official": [
+   "快看漫画签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__懒饭.official": [
+   "懒饭.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__拦截HTTPDNS.official": [
+   "拦截HTTPDNS.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__携程旅行签到.official": [
+   "携程旅行签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__新手友好の去广告集合.official": [
+   "新手友好の去广告集合.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__智慧苏州去广告": [
+   "智慧苏州去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__机场流量信息面板.official": [
+   "机场流量信息面板.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__流媒体解锁检测 Lite.official": [
+   "流媒体解锁检测 Lite.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__流媒体解锁检测.official": [
+   "流媒体解锁检测.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__流量统计.official": [
+   "流量统计.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__游民星空去广告": [
+   "游民星空去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__爱奇艺会员签到.official": [
+   "爱奇艺会员签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__瑞幸咖啡去广告": [
+   "瑞幸咖啡去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__百度贴吧签到.official": [
+   "百度贴吧签到.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__粉象生活去广告": [
+   "粉象生活去广告",
+   "QingRex"
+  ],
+  "loonkiss__Official__网易云音乐去广告.official": [
+   "网易云音乐去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__网络信息 X.official": [
+   "网络信息 X.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__网络连通性测试.official": [
+   "网络连通性测试.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__联通余量.official": [
+   "联通余量.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__腾讯新闻去广告.official": [
+   "腾讯新闻去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__节假日信息.official": [
+   "节假日信息.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__节点测速.official": [
+   "节点测速.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__贴吧去广告.official": [
+   "贴吧去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__起点中文去广告.official": [
+   "起点中文去广告.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__阿里 DNS.official": [
+   "阿里 DNS.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__隐藏状态栏 VPN 图标.official": [
+   "隐藏状态栏 VPN 图标.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__飞猫管家.official": [
+   "飞猫管家.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple News 解锁.official": [
+   "🍟 Apple News 解锁.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple TV 增强.official": [
+   "🍟 Apple TV 增强.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple TestFlight.official": [
+   "🍟 Apple TestFlight.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple 地图优化.official": [
+   "🍟 Apple 地图优化.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple 天气增强.official": [
+   "🍟 Apple 天气增强.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 Apple 定位修改.official": [
+   "🍟 Apple 定位修改.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 BiliADBlock.official": [
+   "🍟 BiliADBlock.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 BiliEnhanced.official": [
+   "🍟 BiliEnhanced.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 BiliGlobal.official": [
+   "🍟 BiliGlobal.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 BiliRedirect.official": [
+   "🍟 BiliRedirect.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 DNS 分流.official": [
+   "🍟 DNS 分流.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 DualSubsNetflix.official": [
+   "🍟 DualSubsNetflix.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 DualSubsSpotify.official": [
+   "🍟 DualSubsSpotify.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 DualSubsUniversal.official": [
+   "🍟 DualSubsUniversal.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 DualSubsYouTube.official": [
+   "🍟 DualSubsYouTube.official",
+   "QingRex"
+  ],
+  "loonkiss__Official__🍟 通用模块.official": [
+   "🍟 通用模块.official",
+   "QingRex"
+  ],
+  "loonkiss__QQ音乐去广告": [
+   "QQ音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__RQrun去广告": [
+   "RQrun去广告",
+   "QingRex"
+  ],
+  "loonkiss__Reddit去广告": [
+   "Reddit去广告",
+   "QingRex"
+  ],
+  "loonkiss__ReelShort去广告": [
+   "ReelShort去广告",
+   "QingRex"
+  ],
+  "loonkiss__Roborock去广告": [
+   "Roborock去广告",
+   "QingRex"
+  ],
+  "loonkiss__Soul去广告": [
+   "Soul去广告",
+   "QingRex"
+  ],
+  "loonkiss__Spotify去广告": [
+   "Spotify去广告",
+   "QingRex"
+  ],
+  "loonkiss__Spotify歌词增强": [
+   "Spotify歌词增强",
+   "QingRex"
+  ],
+  "loonkiss__Spotify歌词翻译": [
+   "Spotify歌词翻译",
+   "QingRex"
+  ],
+  "loonkiss__TeraBox去广告": [
+   "TeraBox去广告",
+   "QingRex"
+  ],
+  "loonkiss__TikTok多地区解锁": [
+   "TikTok多地区解锁",
+   "QingRex"
+  ],
+  "loonkiss__TubeMax去广告": [
+   "TubeMax去广告",
+   "QingRex"
+  ],
+  "loonkiss__Uki去广告": [
+   "Uki去广告",
+   "QingRex"
+  ],
+  "loonkiss__VVebo时间线修复": [
+   "VVebo时间线修复",
+   "QingRex"
+  ],
+  "loonkiss__WPS每日签到": [
+   "WPS每日签到",
+   "QingRex"
+  ],
+  "loonkiss__YY去广告": [
+   "YY去广告",
+   "QingRex"
+  ],
+  "loonkiss__YY语音去广告": [
+   "YY语音去广告",
+   "QingRex"
+  ],
+  "loonkiss__YouTube翻译": [
+   "YouTube翻译",
+   "QingRex"
+  ],
+  "loonkiss__ZAKER去广告": [
+   "ZAKER去广告",
+   "QingRex"
+  ],
+  "loonkiss__一刻相册去广告": [
+   "一刻相册去广告",
+   "QingRex"
+  ],
+  "loonkiss__一甜相机去广告": [
+   "一甜相机去广告",
+   "QingRex"
+  ],
+  "loonkiss__七猫小说去广告": [
+   "七猫小说去广告",
+   "QingRex"
+  ],
+  "loonkiss__下厨房去广告": [
+   "下厨房去广告",
+   "QingRex"
+  ],
+  "loonkiss__中华万年历去广告": [
+   "中华万年历去广告",
+   "QingRex"
+  ],
+  "loonkiss__中国人保去广告": [
+   "中国人保去广告",
+   "QingRex"
+  ],
+  "loonkiss__中国移动云盘去广告": [
+   "中国移动云盘去广告",
+   "QingRex"
+  ],
+  "loonkiss__丰巢去广告": [
+   "丰巢去广告",
+   "QingRex"
+  ],
+  "loonkiss__乐播投屏去广告": [
+   "乐播投屏去广告",
+   "QingRex"
+  ],
+  "loonkiss__书旗小说去广告": [
+   "书旗小说去广告",
+   "QingRex"
+  ],
+  "loonkiss__书香门第每日签到": [
+   "书香门第每日签到",
+   "QingRex"
+  ],
+  "loonkiss__云闪付去广告": [
+   "云闪付去广告",
+   "QingRex"
+  ],
+  "loonkiss__云鲸智能去广告": [
+   "云鲸智能去广告",
+   "QingRex"
+  ],
+  "loonkiss__京东去广告": [
+   "京东去广告",
+   "QingRex"
+  ],
+  "loonkiss__京东外卖去广告": [
+   "京东外卖去广告",
+   "QingRex"
+  ],
+  "loonkiss__京东比价": [
+   "京东比价",
+   "QingRex"
+  ],
+  "loonkiss__什么值得买去广告": [
+   "什么值得买去广告",
+   "QingRex"
+  ],
+  "loonkiss__优酷视频去广告": [
+   "优酷视频去广告",
+   "QingRex"
+  ],
+  "loonkiss__健康160去广告": [
+   "健康160去广告",
+   "QingRex"
+  ],
+  "loonkiss__全民K歌去广告": [
+   "全民K歌去广告",
+   "QingRex"
+  ],
+  "loonkiss__前程无忧去广告": [
+   "前程无忧去广告",
+   "QingRex"
+  ],
+  "loonkiss__剑网三无界去广告": [
+   "剑网三无界去广告",
+   "QingRex"
+  ],
+  "loonkiss__医考帮去广告": [
+   "医考帮去广告",
+   "QingRex"
+  ],
+  "loonkiss__叮咚买菜去广告": [
+   "叮咚买菜去广告",
+   "QingRex"
+  ],
+  "loonkiss__可莉广告过滤器": [
+   "可莉广告过滤器",
+   "QingRex"
+  ],
+  "loonkiss__向日葵去广告": [
+   "向日葵去广告",
+   "QingRex"
+  ],
+  "loonkiss__启信宝去广告": [
+   "启信宝去广告",
+   "QingRex"
+  ],
+  "loonkiss__哔哩哔哩去广告": [
+   "哔哩哔哩去广告",
+   "QingRex"
+  ],
+  "loonkiss__哔哩哔哩漫画去广告": [
+   "哔哩哔哩漫画去广告",
+   "QingRex"
+  ],
+  "loonkiss__喜马拉雅去广告": [
+   "喜马拉雅去广告",
+   "QingRex"
+  ],
+  "loonkiss__图怪兽去广告": [
+   "图怪兽去广告",
+   "QingRex"
+  ],
+  "loonkiss__堆糖去广告": [
+   "堆糖去广告",
+   "QingRex"
+  ],
+  "loonkiss__墨迹天气去广告": [
+   "墨迹天气去广告",
+   "QingRex"
+  ],
+  "loonkiss__大麦去广告": [
+   "大麦去广告",
+   "QingRex"
+  ],
+  "loonkiss__夸克去广告": [
+   "夸克去广告",
+   "QingRex"
+  ],
+  "loonkiss__夸克扫描王去广告": [
+   "夸克扫描王去广告",
+   "QingRex"
+  ],
+  "loonkiss__威锋去广告": [
+   "威锋去广告",
+   "QingRex"
+  ],
+  "loonkiss__宝宝树孕育去广告": [
+   "宝宝树孕育去广告",
+   "QingRex"
+  ],
+  "loonkiss__小喵看书去广告": [
+   "小喵看书去广告",
+   "QingRex"
+  ],
+  "loonkiss__小宇宙去广告": [
+   "小宇宙去广告",
+   "QingRex"
+  ],
+  "loonkiss__小店掌柜去广告": [
+   "小店掌柜去广告",
+   "QingRex"
+  ],
+  "loonkiss__小桔充电去广告": [
+   "小桔充电去广告",
+   "QingRex"
+  ],
+  "loonkiss__小米音箱去广告": [
+   "小米音箱去广告",
+   "QingRex"
+  ],
+  "loonkiss__小红书去广告": [
+   "小红书去广告",
+   "QingRex"
+  ],
+  "loonkiss__小蚕霸王餐去广告": [
+   "小蚕霸王餐去广告",
+   "QingRex"
+  ],
+  "loonkiss__小象超市去广告": [
+   "小象超市去广告",
+   "QingRex"
+  ],
+  "loonkiss__小黑盒去广告": [
+   "小黑盒去广告",
+   "QingRex"
+  ],
+  "loonkiss__帆书去广告": [
+   "帆书去广告",
+   "QingRex"
+  ],
+  "loonkiss__广告平台拦截器": [
+   "广告平台拦截器",
+   "QingRex"
+  ],
+  "loonkiss__库街区去广告": [
+   "库街区去广告",
+   "QingRex"
+  ],
+  "loonkiss__彩云天气去广告": [
+   "彩云天气去广告",
+   "QingRex"
+  ],
+  "loonkiss__得物去广告": [
+   "得物去广告",
+   "QingRex"
+  ],
+  "loonkiss__得间小说去广告": [
+   "得间小说去广告",
+   "QingRex"
+  ],
+  "loonkiss__微信公众号去广告": [
+   "微信公众号去广告",
+   "QingRex"
+  ],
+  "loonkiss__微信外部链接解锁": [
+   "微信外部链接解锁",
+   "QingRex"
+  ],
+  "loonkiss__微信小程序去广告": [
+   "微信小程序去广告",
+   "QingRex"
+  ],
+  "loonkiss__微博去广告": [
+   "微博去广告",
+   "QingRex"
+  ],
+  "loonkiss__微博国际版去广告": [
+   "微博国际版去广告",
+   "QingRex"
+  ],
+  "loonkiss__微博轻享版去广告": [
+   "微博轻享版去广告",
+   "QingRex"
+  ],
+  "loonkiss__微脉圈去广告": [
+   "微脉圈去广告",
+   "QingRex"
+  ],
+  "loonkiss__快对去广告": [
+   "快对去广告",
+   "QingRex"
+  ],
+  "loonkiss__快影去广告": [
+   "快影去广告",
+   "QingRex"
+  ],
+  "loonkiss__快手去广告": [
+   "快手去广告",
+   "QingRex"
+  ],
+  "loonkiss__快捷搜索": [
+   "快捷搜索",
+   "QingRex"
+  ],
+  "loonkiss__快看漫画去广告": [
+   "快看漫画去广告",
+   "QingRex"
+  ],
+  "loonkiss__快递100去广告": [
+   "快递100去广告",
+   "QingRex"
+  ],
+  "loonkiss__成分喵去广告": [
+   "成分喵去广告",
+   "QingRex"
+  ],
+  "loonkiss__拦截HTTPDNS": [
+   "拦截HTTPDNS",
+   "QingRex"
+  ],
+  "loonkiss__拼多多去广告": [
+   "拼多多去广告",
+   "QingRex"
+  ],
+  "loonkiss__挖财记账去广告": [
+   "挖财记账去广告",
+   "QingRex"
+  ],
+  "loonkiss__掌上无畏契约去广告": [
+   "掌上无畏契约去广告",
+   "QingRex"
+  ],
+  "loonkiss__掌上穿越火线去广告": [
+   "掌上穿越火线去广告",
+   "QingRex"
+  ],
+  "loonkiss__掌上英雄联盟去广告": [
+   "掌上英雄联盟去广告",
+   "QingRex"
+  ],
+  "loonkiss__掌阅去广告": [
+   "掌阅去广告",
+   "QingRex"
+  ],
+  "loonkiss__推栏去广告": [
+   "推栏去广告",
+   "QingRex"
+  ],
+  "loonkiss__收银通商户端去广告": [
+   "收银通商户端去广告",
+   "QingRex"
+  ],
+  "loonkiss__数字心动去广告": [
+   "数字心动去广告",
+   "QingRex"
+  ],
+  "loonkiss__斗鱼去广告": [
+   "斗鱼去广告",
+   "QingRex"
+  ],
+  "loonkiss__无他相机去广告": [
+   "无他相机去广告",
+   "QingRex"
+  ],
+  "loonkiss__智慧苏州去广告": [
+   "智慧苏州去广告",
+   "QingRex"
+  ],
+  "loonkiss__智联招聘去广告": [
+   "智联招聘去广告",
+   "QingRex"
+  ],
+  "loonkiss__最右去广告": [
+   "最右去广告",
+   "QingRex"
+  ],
+  "loonkiss__有道云笔记去广告": [
+   "有道云笔记去广告",
+   "QingRex"
+  ],
+  "loonkiss__有道翻译官去广告": [
+   "有道翻译官去广告",
+   "QingRex"
+  ],
+  "loonkiss__朴朴超市去广告": [
+   "朴朴超市去广告",
+   "QingRex"
+  ],
+  "loonkiss__比特球云盘去广告": [
+   "比特球云盘去广告",
+   "QingRex"
+  ],
+  "loonkiss__汽水音乐去广告": [
+   "汽水音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__汽车之家去广告": [
+   "汽车之家去广告",
+   "QingRex"
+  ],
+  "loonkiss__波点音乐去广告": [
+   "波点音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__淘宝去广告": [
+   "淘宝去广告",
+   "QingRex"
+  ],
+  "loonkiss__淘票票去广告": [
+   "淘票票去广告",
+   "QingRex"
+  ],
+  "loonkiss__滴滴出行去广告": [
+   "滴滴出行去广告",
+   "QingRex"
+  ],
+  "loonkiss__滴答出行去广告": [
+   "滴答出行去广告",
+   "QingRex"
+  ],
+  "loonkiss__漫客栈去广告": [
+   "漫客栈去广告",
+   "QingRex"
+  ],
+  "loonkiss__爱企查去广告": [
+   "爱企查去广告",
+   "QingRex"
+  ],
+  "loonkiss__爱奇艺去广告": [
+   "爱奇艺去广告",
+   "QingRex"
+  ],
+  "loonkiss__爱奇艺视频去广告": [
+   "爱奇艺视频去广告",
+   "QingRex"
+  ],
+  "loonkiss__猫耳FM去广告": [
+   "猫耳FM去广告",
+   "QingRex"
+  ],
+  "loonkiss__王者营地去广告": [
+   "王者营地去广告",
+   "QingRex"
+  ],
+  "loonkiss__瑞幸咖啡去广告": [
+   "瑞幸咖啡去广告",
+   "QingRex"
+  ],
+  "loonkiss__番茄小说去广告": [
+   "番茄小说去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度地图去广告": [
+   "百度地图去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度搜索网页去广告": [
+   "百度搜索网页去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度文库去广告": [
+   "百度文库去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度网盘去广告": [
+   "百度网盘去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度网页去广告": [
+   "百度网页去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度贴吧去广告": [
+   "百度贴吧去广告",
+   "QingRex"
+  ],
+  "loonkiss__百度输入法去广告": [
+   "百度输入法去广告",
+   "QingRex"
+  ],
+  "loonkiss__皮皮虾去广告": [
+   "皮皮虾去广告",
+   "QingRex"
+  ],
+  "loonkiss__盖得排行去广告": [
+   "盖得排行去广告",
+   "QingRex"
+  ],
+  "loonkiss__省钱快报去广告": [
+   "省钱快报去广告",
+   "QingRex"
+  ],
+  "loonkiss__知乎去广告": [
+   "知乎去广告",
+   "QingRex"
+  ],
+  "loonkiss__知识星球去水印": [
+   "知识星球去水印",
+   "QingRex"
+  ],
+  "loonkiss__磁力宅播放器去广告": [
+   "磁力宅播放器去广告",
+   "QingRex"
+  ],
+  "loonkiss__稿定设计去广告": [
+   "稿定设计去广告",
+   "QingRex"
+  ],
+  "loonkiss__米游社去广告": [
+   "米游社去广告",
+   "QingRex"
+  ],
+  "loonkiss__粉笔去广告": [
+   "粉笔去广告",
+   "QingRex"
+  ],
+  "loonkiss__纵横小说去广告": [
+   "纵横小说去广告",
+   "QingRex"
+  ],
+  "loonkiss__网易云音乐去广告": [
+   "网易云音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__网易大神去广告": [
+   "网易大神去广告",
+   "QingRex"
+  ],
+  "loonkiss__网易新闻去广告": [
+   "网易新闻去广告",
+   "QingRex"
+  ],
+  "loonkiss__网易有道词典去广告": [
+   "网易有道词典去广告",
+   "QingRex"
+  ],
+  "loonkiss__网易邮箱大师去广告": [
+   "网易邮箱大师去广告",
+   "QingRex"
+  ],
+  "loonkiss__美丽修行去广告": [
+   "美丽修行去广告",
+   "QingRex"
+  ],
+  "loonkiss__美图秀秀去广告": [
+   "美图秀秀去广告",
+   "QingRex"
+  ],
+  "loonkiss__美柚去广告": [
+   "美柚去广告",
+   "QingRex"
+  ],
+  "loonkiss__美颜相机去广告": [
+   "美颜相机去广告",
+   "QingRex"
+  ],
+  "loonkiss__美食杰去广告": [
+   "美食杰去广告",
+   "QingRex"
+  ],
+  "loonkiss__胖乖生活去广告": [
+   "胖乖生活去广告",
+   "QingRex"
+  ],
+  "loonkiss__脉脉去广告": [
+   "脉脉去广告",
+   "QingRex"
+  ],
+  "loonkiss__腾讯文档去广告": [
+   "腾讯文档去广告",
+   "QingRex"
+  ],
+  "loonkiss__腾讯视频去广告": [
+   "腾讯视频去广告",
+   "QingRex"
+  ],
+  "loonkiss__自动加入TF": [
+   "自动加入TF",
+   "QingRex"
+  ],
+  "loonkiss__航旅纵横去广告": [
+   "航旅纵横去广告",
+   "QingRex"
+  ],
+  "loonkiss__芒果TV去广告": [
+   "芒果TV去广告",
+   "QingRex"
+  ],
+  "loonkiss__菜鸟去广告": [
+   "菜鸟去广告",
+   "QingRex"
+  ],
+  "loonkiss__萌娘百科去广告": [
+   "萌娘百科去广告",
+   "QingRex"
+  ],
+  "loonkiss__萝卜快跑去广告": [
+   "萝卜快跑去广告",
+   "QingRex"
+  ],
+  "loonkiss__萤石云视频去广告": [
+   "萤石云视频去广告",
+   "QingRex"
+  ],
+  "loonkiss__薄荷健康去广告": [
+   "薄荷健康去广告",
+   "QingRex"
+  ],
+  "loonkiss__虎扑去广告": [
+   "虎扑去广告",
+   "QingRex"
+  ],
+  "loonkiss__蜻蜓FM去广告": [
+   "蜻蜓FM去广告",
+   "QingRex"
+  ],
+  "loonkiss__触站去广告": [
+   "触站去广告",
+   "QingRex"
+  ],
+  "loonkiss__豆瓣去广告": [
+   "豆瓣去广告",
+   "QingRex"
+  ],
+  "loonkiss__豆瓣阅读去广告": [
+   "豆瓣阅读去广告",
+   "QingRex"
+  ],
+  "loonkiss__贝壳找房去广告": [
+   "贝壳找房去广告",
+   "QingRex"
+  ],
+  "loonkiss__财新去广告": [
+   "财新去广告",
+   "QingRex"
+  ],
+  "loonkiss__贴吧去广告": [
+   "贴吧去广告",
+   "QingRex"
+  ],
+  "loonkiss__起点读书去广告": [
+   "起点读书去广告",
+   "QingRex"
+  ],
+  "loonkiss__转转去广告": [
+   "转转去广告",
+   "QingRex"
+  ],
+  "loonkiss__迅雷去广告": [
+   "迅雷去广告",
+   "QingRex"
+  ],
+  "loonkiss__配音秀去广告": [
+   "配音秀去广告",
+   "QingRex"
+  ],
+  "loonkiss__酷安去广告": [
+   "酷安去广告",
+   "QingRex"
+  ],
+  "loonkiss__酷我音乐去广告": [
+   "酷我音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__酷狗概念版去广告": [
+   "酷狗概念版去广告",
+   "QingRex"
+  ],
+  "loonkiss__酷狗铃声去广告": [
+   "酷狗铃声去广告",
+   "QingRex"
+  ],
+  "loonkiss__酷狗音乐去广告": [
+   "酷狗音乐去广告",
+   "QingRex"
+  ],
+  "loonkiss__金山文档去广告": [
+   "金山文档去广告",
+   "QingRex"
+  ],
+  "loonkiss__闲鱼去广告": [
+   "闲鱼去广告",
+   "QingRex"
+  ],
+  "loonkiss__阅友去广告": [
+   "阅友去广告",
+   "QingRex"
+  ],
+  "loonkiss__阿里云盘去广告": [
+   "阿里云盘去广告",
+   "QingRex"
+  ],
+  "loonkiss__随手记去广告": [
+   "随手记去广告",
+   "QingRex"
+  ],
+  "loonkiss__雪球去广告": [
+   "雪球去广告",
+   "QingRex"
+  ],
+  "loonkiss__顺丰速运去广告": [
+   "顺丰速运去广告",
+   "QingRex"
+  ],
+  "loonkiss__风鸟去广告": [
+   "风鸟去广告",
+   "QingRex"
+  ],
+  "loonkiss__飞客去广告": [
+   "飞客去广告",
+   "QingRex"
+  ],
+  "loonkiss__飞猪旅行去广告": [
+   "飞猪旅行去广告",
+   "QingRex"
+  ],
+  "loonkiss__香港抖音去广告": [
+   "香港抖音去广告",
+   "QingRex"
+  ],
+  "loonkiss__马蜂窝去广告": [
+   "马蜂窝去广告",
+   "QingRex"
+  ],
+  "loonkiss__驾校一点通去广告": [
+   "驾校一点通去广告",
+   "QingRex"
+  ],
+  "loonkiss__驾考宝典去广告": [
+   "驾考宝典去广告",
+   "QingRex"
+  ],
+  "loonkiss__高德地图去广告": [
+   "高德地图去广告",
+   "QingRex"
   ]
  },
  "problems": [
@@ -8550,7 +10906,6 @@
    "changes": [
     "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
-    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "{PRGG} -> {{{PRGG}}}（未声明参数，见自动补声明）",
     "{PRRK} -> {{{PRRK}}}（未声明参数，见自动补声明）",
     "{PRDRD} -> {{{PRDRD}}}（未声明参数，见自动补声明）",
@@ -8628,7 +10983,6 @@
    "changes": [
     "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
-    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "自动补声明参数 2 个（默认值待人工确认）: displayUpList=false、purifyComment=false"
    ],
    "status": "FIXED",
@@ -8727,7 +11081,6 @@
    "changes": [
     "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "{displayUpList} -> {{{displayUpList}}}（未声明参数，见自动补声明）",
-    "{purifyComment} -> {{{purifyComment}}}（未声明参数，见自动补声明）",
     "自动补声明参数 4 个（默认值待人工确认）: displayUpList=false、logLevel=off、purifyComment=false、sponsorBlock="
    ],
    "status": "FIXED",
@@ -8870,17 +11223,95 @@
    "errors": [],
    "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/interface-info-normal.fixed.sgmodule",
    "path": "fixed/auto/interface-info-normal.fixed.sgmodule"
+  },
+  {
+   "slug": "yisaings__baidupan__baidupan",
+   "name": "百度网盘精简",
+   "author": "yisaings",
+   "source": "https://raw.githubusercontent.com/yisaings/surge/main/baidupan/baidupan.sgmodule",
+   "sources": [
+    "yisaings"
+   ],
+   "original_errors": [
+    "PARAM_UNDECLARED"
+   ],
+   "changes": [
+    "自动补声明参数 4 个（默认值待人工确认）: home=false、mine=false、popup=false、splash=false"
+   ],
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__baidupan__baidupan.fixed.sgmodule",
+   "path": "fixed/auto/yisaings__baidupan__baidupan.fixed.sgmodule"
+  },
+  {
+   "slug": "yisaings__bilibili__bilibili",
+   "name": "哔哩哔哩精简",
+   "author": "yisaings",
+   "source": "https://raw.githubusercontent.com/yisaings/surge/main/bilibili/bilibili.sgmodule",
+   "sources": [
+    "yisaings"
+   ],
+   "original_errors": [
+    "PARAM_DOUBLE_BRACE"
+   ],
+   "changes": [
+    "{{home_splash}} -> {{{home_splash}}}",
+    "{{home_banner}} -> {{{home_banner}}}",
+    "{{home_game}} -> {{{home_game}}}",
+    "{{home_mall}} -> {{{home_mall}}}",
+    "{{home_publish}} -> {{{home_publish}}}",
+    "{{home_live}} -> {{{home_live}}}",
+    "{{home_hot}} -> {{{home_hot}}}",
+    "{{home_popup}} -> {{{home_popup}}}",
+    "{{home_search_hot}} -> {{{home_search_hot}}}",
+    "{{home_tab_other}} -> {{{home_tab_other}}}",
+    "{{home_tab_new}} -> {{{home_tab_new}}}",
+    "{{home_tab_gala}} -> {{{home_tab_gala}}}",
+    "{{home_tab_movie}} -> {{{home_tab_movie}}}",
+    "{{home_tab_anime}} -> {{{home_tab_anime}}}",
+    "{{home_feed_live}} -> {{{home_feed_live}}}",
+    "{{mine_vip}} -> {{{mine_vip}}}",
+    "{{mine_creative}} -> {{{mine_creative}}}",
+    "{{mine_service}} -> {{{mine_service}}}",
+    "{{mine_more}} -> {{{mine_more}}}",
+    "{{mine_miniapp}} -> {{{mine_miniapp}}}",
+    "{{mine_course}} -> {{{mine_course}}}",
+    "{{mine_freeflow}} -> {{{mine_freeflow}}}",
+    "{{mine_dress}} -> {{{mine_dress}}}",
+    "{{mine_wallet}} -> {{{mine_wallet}}}",
+    "{{mine_game}} -> {{{mine_game}}}",
+    "{{mine_mallorder}} -> {{{mine_mallorder}}}",
+    "{{mine_live}} -> {{{mine_live}}}",
+    "{{mine_bihuo}} -> {{{mine_bihuo}}}",
+    "{{mine_community}} -> {{{mine_community}}}",
+    "{{mine_workshop}} -> {{{mine_workshop}}}",
+    "{{mine_energy}} -> {{{mine_energy}}}",
+    "{{mine_report}} -> {{{mine_report}}}"
+   ],
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__bilibili__bilibili.fixed.sgmodule",
+   "path": "fixed/auto/yisaings__bilibili__bilibili.fixed.sgmodule"
   }
  ],
  "sources": {
   "son": {
    "label": "son.zhiaon.top",
-   "total": 1865,
-   "ok": 1836,
+   "total": 1866,
+   "ok": 1837,
    "fixed": 17,
    "fail": 0,
    "templates": 12,
    "unknown": 0
+  },
+  "loonkiss": {
+   "label": "LoonKissSurge",
+   "total": 506,
+   "ok": 1,
+   "fixed": 0,
+   "fail": 0,
+   "templates": 0,
+   "unknown": 505
   },
   "loon_to_surge": {
    "label": "可莉转换",
@@ -8890,6 +11321,24 @@
    "fail": 0,
    "templates": 0,
    "unknown": 260
+  },
+  "yisaings": {
+   "label": "yisaings",
+   "total": 36,
+   "ok": 34,
+   "fixed": 2,
+   "fail": 0,
+   "templates": 0,
+   "unknown": 0
+  },
+  "forest": {
+   "label": "ForestofTime",
+   "total": 47,
+   "ok": 47,
+   "fixed": 0,
+   "fail": 0,
+   "templates": 0,
+   "unknown": 0
   }
  },
  "source_errors": []
