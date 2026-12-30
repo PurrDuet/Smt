@@ -1,8 +1,68 @@
 {
- "checked_at": "2026-12-29 17:26",
- "total": 2717,
- "ok": 1921,
+ "checked_at": "2026-12-30 17:15",
+ "total": 2716,
+ "ok": 1920,
  "modules": {
+  "module-40": [
+   "自用去广告合集",
+   "#!category=去广告"
+  ],
+  "streaming-check": [
+   "Streaming Check",
+   "blankmagic"
+  ],
+  "github-private": [
+   "GitHub Private",
+   "blankmagic"
+  ],
+  "iringo-weatherkit-us": [
+   "天气 · 美标 AQI（iRingo）",
+   "VirgilClyne"
+  ],
+  "surge-mcp-lan": [
+   "Surge MCP LAN",
+   "blankmagic"
+  ],
+  "surge-mcp-local": [
+   "Surge MCP Local",
+   "blankmagic"
+  ],
+  "network-notify": [
+   "Network Notify",
+   "blankmagic"
+  ],
+  "sub-usage": [
+   "Sub Usage",
+   "blankmagic"
+  ],
+  "hide-vpn-icon-3": [
+   "Hide VPN Icon",
+   "blankmagic"
+  ],
+  "dns-panel": [
+   "DNS Panel",
+   "blankmagic"
+  ],
+  "capture": [
+   "Capture",
+   "blankmagic"
+  ],
+  "module-36": [
+   "虎扑去广告",
+   "LHC"
+  ],
+  "quic-allow": [
+   "QUIC Allow",
+   "blankmagic"
+  ],
+  "verbose-log": [
+   "Verbose Log",
+   "blankmagic"
+  ],
+  "ipinfo-panel": [
+   "网络IP信息",
+   "许舟"
+  ],
   "iringo-tvkit-rewrite": [
    " iRingo: 📺 TVKit (Rewrite)",
    "VirgilClyne"
@@ -26,10 +86,6 @@
   "geocaching-helper": [
    "Geocaching 助手",
    "FoKit"
-  ],
-  "module-40": [
-   "自用去广告合集",
-   "#!category=去广告"
   ],
   "httpdns": [
    "[顶部]HTTPDNS拦截器",
@@ -295,10 +351,6 @@
    "API余额总览",
    "zhiaon"
   ],
-  "ipinfo-panel": [
-   "网络IP信息",
-   "许舟"
-  ],
   "dns-split-cn": [
    "国内外DNS分流",
    "zhiaon"
@@ -398,10 +450,6 @@
   "youtube-enhance-3": [
    "YouTube（music）增强",
    "Servant9527"
-  ],
-  "module-36": [
-   "虎扑去广告·纯净版",
-   "LHC"
   ],
   "dualsubs-universal-mitm": [
    "🍿️ DualSubs: 🎦 Universal 🔓",
@@ -4915,10 +4963,6 @@
    "TestFlight · 区域与通用应用（iRingo）",
    "VirgilClyne"
   ],
-  "iringo-weatherkit-us": [
-   "天气 · 美标 AQI（iRingo）",
-   "VirgilClyne"
-  ],
   "wechat-official-accounts-adblock-lite": [
    "微信公众号 · 广告过滤",
    "nuvora-f44c84"
@@ -5791,10 +5835,6 @@
    "面板-机场信息",
    "cc63"
   ],
-  "hide-vpn-icon-3": [
-   "Hide VPN Icon",
-   "blankmagic"
-  ],
   "jd-price-3": [
    "京东比价",
    "funnyzak"
@@ -5870,30 +5910,6 @@
   "test": [
    "面板-流媒体检测",
    "cc63"
-  ],
-  "mitm-all": [
-   "MitM All",
-   "blankmagic"
-  ],
-  "outbound-mode": [
-   "Auto Outbound Mode",
-   "blankmagic"
-  ],
-  "compatibility-mode": [
-   "TUN Only",
-   "blankmagic"
-  ],
-  "dns": [
-   "DNS",
-   "blankmagic"
-  ],
-  "gamemode": [
-   "Game Console SNAT",
-   "blankmagic"
-  ],
-  "githubprivate": [
-   "Github Private",
-   "blankmagic"
   ],
   "redirect": [
    "Redirect",
@@ -6859,10 +6875,6 @@
    "User-Agent for Edge",
    "ppproxy"
   ],
-  "youtube-2": [
-   "Block YouTube Advertising",
-   "blankmagic"
-  ],
   "bilicomicsexchangepoints": [
    "🐻 哔哩哔哩漫画 [积分抢购]",
    "NobyDa"
@@ -7179,10 +7191,6 @@
    "漫画人",
    "Tartarus2014"
   ],
-  "historical-price-2": [
-   "Historical Price",
-   "blankmagic"
-  ],
   "steampy-surge": [
    "Steampy监控-自动下单",
    "anyehttp"
@@ -7238,18 +7246,6 @@
   "flush-dns": [
    "Flush DNS",
    "Rabbit-Spec"
-  ],
-  "wikiwand": [
-   "Wikiwand",
-   "blankmagic"
-  ],
-  "wifi-assist": [
-   "Wi-Fi Assist",
-   "blankmagic"
-  ],
-  "tiktok": [
-   "TikTok",
-   "blankmagic"
   ],
   "ip-info": [
    "面板-节点信息",
@@ -11286,7 +11282,22 @@
     "{{mine_community}} -> {{{mine_community}}}",
     "{{mine_workshop}} -> {{{mine_workshop}}}",
     "{{mine_energy}} -> {{{mine_energy}}}",
-    "{{mine_report}} -> {{{mine_report}}}"
+    "{{mine_report}} -> {{{mine_report}}}",
+    "{{home_feed_vertical}} -> {{{home_feed_vertical}}}",
+    "{{home_feed_bangumi}} -> {{{home_feed_bangumi}}}",
+    "{{play_end_ad}} -> {{{play_end_ad}}}",
+    "{{dyn_ad}} -> {{{dyn_ad}}}",
+    "{{dyn_hot_topic}} -> {{{dyn_hot_topic}}}",
+    "{{dyn_most_visited}} -> {{{dyn_most_visited}}}",
+    "{{search_game}} -> {{{search_game}}}",
+    "{{search_related}} -> {{{search_related}}}",
+    "{{dm_command}} -> {{{dm_command}}}",
+    "{{reply_ad}} -> {{{reply_ad}}}",
+    "{{live_banner}} -> {{{live_banner}}}",
+    "{{live_quality}} -> {{{live_quality}}}",
+    "{{pgc_promo}} -> {{{pgc_promo}}}",
+    "{{bg_play}} -> {{{bg_play}}}",
+    "{{cdn_opt}} -> {{{cdn_opt}}}"
    ],
    "status": "FIXED",
    "errors": [],
@@ -11297,8 +11308,8 @@
  "sources": {
   "son": {
    "label": "son.zhiaon.top",
-   "total": 1866,
-   "ok": 1837,
+   "total": 1865,
+   "ok": 1836,
    "fixed": 17,
    "fail": 0,
    "templates": 12,
