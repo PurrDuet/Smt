@@ -1,14 +1,14 @@
 # 多源模块自动体检 & 修复索引
 
-最近检查：2026-12-30 17:15　｜　每天 09:40（北京时间）自动重跑，无需人工操作
+最近检查：2026-12-31 17:19　｜　每天 09:40（北京时间）自动重跑，无需人工操作
 
-- 全站模块：**2716**　体检有 ERROR：**19**（自动修复 **19** · 需人工 **0**）
+- 全站模块：**2717**　体检有 ERROR：**20**（自动修复 **20** · 需人工 **0**）
 - 模板模块：**12**（含 ${env} 等占位符，需实例化后使用，不计入问题）
-- 数据来源：ForestofTime 47 个（通过 47 · 已修复 0 · 需人工 0）；可莉转换 263 个（通过 3 · 已修复 0 · 需人工 0）；LoonKissSurge 506 个（通过 1 · 已修复 0 · 需人工 0）；son.zhiaon.top 1865 个（通过 1836 · 已修复 17 · 需人工 0）；yisaings 36 个（通过 34 · 已修复 2 · 需人工 0）
+- 数据来源：ForestofTime 47 个（通过 47 · 已修复 0 · 需人工 0）；可莉转换 263 个（通过 3 · 已修复 0 · 需人工 0）；LoonKissSurge 506 个（通过 1 · 已修复 0 · 需人工 0）；son.zhiaon.top 1866 个（通过 1837 · 已修复 17 · 需人工 0）；yisaings 36 个（通过 33 · 已修复 3 · 需人工 0）
 - **没出现在下面表格里的模块 = 体检通过**，直接安装站里的原链接即可。
 - 出现过的模块若以后被作者修好，会自动从这里消失。
 
-## 可直接安装的已修复模块（19）
+## 可直接安装的已修复模块（20）
 
 | 模块 | 作者 | 修复内容 | 安装链接 |
 |---|---|---|---|
@@ -31,6 +31,7 @@
 | 网络接口信息 (`interface-info-normal`) | @xream https://t.me/zhetengsha | icon=wifi.router&icon-color=#6699FF -> icon={{{ICON}}}；STYLE=normal -> STYLE={{{STYLE}}} | `https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/interface-info-normal.fixed.sgmodule` |
 | 百度网盘精简 (`yisaings__baidupan__baidupan`) | yisaings | 自动补声明参数 4 个（默认值待人工确认）: home=false、mine=false、popup=false、splash=false | `https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__baidupan__baidupan.fixed.sgmodule` |
 | 哔哩哔哩精简 (`yisaings__bilibili__bilibili`) | yisaings | {{home_splash}} -> {{{home_splash}}}；{{home_banner}} -> {{{home_banner}}}；{{home_game}} -> {{{home_game}}}；{{home_mall}} -> {{{home_mall}}}；{{home_publish}} -> {{{home_publish}}}；{{home_live}} -> {{{home_live}}}；{{home_hot}} -> {{{home_hot}}}；{{home_popup}} -> {{{home_popup}}}；{{home_search_hot}} -> {{{home_search_hot}}}；{{home_tab_other}} -> {{{home_tab_oth | `https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__bilibili__bilibili.fixed.sgmodule` |
+| Holivator 自动签到 (`yisaings__holivator__holivator`) | yisaings | {{账号}} -> {{{账号}}}；{{密码}} -> {{{密码}}} | `https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__holivator__holivator.fixed.sgmodule` |
 
 ## 自动修复搞不定、需人工（0）
 

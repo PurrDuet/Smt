@@ -1,8 +1,32 @@
 {
- "checked_at": "2026-12-30 17:15",
- "total": 2716,
+ "checked_at": "2026-12-31 17:19",
+ "total": 2717,
  "ok": 1920,
  "modules": {
+  "nodeseek-checkin": [
+   "NodeSeek签到",
+   "zhiaon"
+  ],
+  "iringo-weatherkit": [
+   " iRingo: 🌤 WeatherKit",
+   "VirgilClyne"
+  ],
+  "tangxin-vlog": [
+   "🍬❤️",
+   "neeko8"
+  ],
+  "taobaoflashpure-2": [
+   "Hey淘宝闪购！",
+   "Hey-sayiwanna"
+  ],
+  "jdpure": [
+   "Hey京东！",
+   "Hey-sayiwanna"
+  ],
+  "xwebads": [
+   "X(Twitter)网页版去广告",
+   "奶思"
+  ],
   "module-40": [
    "自用去广告合集",
    "#!category=去广告"
@@ -75,14 +99,6 @@
    "DNS映射分流",
    "ConsHorGod"
   ],
-  "jdpure": [
-   "Hey京东！",
-   "Hey-sayiwanna"
-  ],
-  "iringo-weatherkit": [
-   " iRingo: 🌤 WeatherKit",
-   "VirgilClyne"
-  ],
   "geocaching-helper": [
    "Geocaching 助手",
    "FoKit"
@@ -90,10 +106,6 @@
   "httpdns": [
    "[顶部]HTTPDNS拦截器",
    "Servant9527"
-  ],
-  "nodeseek-checkin": [
-   "NodeSeek签到",
-   "zhiaon"
   ],
   "zhangshangjingcai": [
    "掌上京彩",
@@ -1875,10 +1887,6 @@
    "po0 防火墙自动加白",
    "reallinzc"
   ],
-  "taobaoflashpure-2": [
-   "Hey淘宝闪购！",
-   "Hey-sayiwanna"
-  ],
   "pddpure": [
    "Hey拼多多！",
    "Hey-sayiwanna"
@@ -1890,10 +1898,6 @@
   "weibopure": [
    "Hey微博！",
    "Hey-sayiwanna"
-  ],
-  "xwebads": [
-   "X(Twitter)网页版去广告",
-   "奶思"
   ],
   "weibo-4": [
    "微博去广告&净化",
@@ -11303,13 +11307,33 @@
    "errors": [],
    "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__bilibili__bilibili.fixed.sgmodule",
    "path": "fixed/auto/yisaings__bilibili__bilibili.fixed.sgmodule"
+  },
+  {
+   "slug": "yisaings__holivator__holivator",
+   "name": "Holivator 自动签到",
+   "author": "yisaings",
+   "source": "https://raw.githubusercontent.com/yisaings/surge/main/holivator/holivator.sgmodule",
+   "sources": [
+    "yisaings"
+   ],
+   "original_errors": [
+    "PARAM_DOUBLE_BRACE"
+   ],
+   "changes": [
+    "{{账号}} -> {{{账号}}}",
+    "{{密码}} -> {{{密码}}}"
+   ],
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/yisaings__holivator__holivator.fixed.sgmodule",
+   "path": "fixed/auto/yisaings__holivator__holivator.fixed.sgmodule"
   }
  ],
  "sources": {
   "son": {
    "label": "son.zhiaon.top",
-   "total": 1865,
-   "ok": 1836,
+   "total": 1866,
+   "ok": 1837,
    "fixed": 17,
    "fail": 0,
    "templates": 12,
@@ -11336,8 +11360,8 @@
   "yisaings": {
    "label": "yisaings",
    "total": 36,
-   "ok": 34,
-   "fixed": 2,
+   "ok": 33,
+   "fixed": 3,
    "fail": 0,
    "templates": 0,
    "unknown": 0
