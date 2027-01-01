@@ -1,11 +1,35 @@
 {
- "checked_at": "2026-12-31 17:19",
+ "checked_at": "2027-01-01 17:40",
  "total": 2717,
  "ok": 1920,
  "modules": {
+  "vps-traffic": [
+   "VPS流量监控",
+   "Servant9527"
+  ],
+  "adblock4limbo": [
+   "毒奶特供(2027年01月01日更新)",
+   "elnfnoosm"
+  ],
+  "bili-checkin": [
+   "B站签到",
+   "zhiaon"
+  ],
   "nodeseek-checkin": [
    "NodeSeek签到",
    "zhiaon"
+  ],
+  "module-36": [
+   "虎扑去广告",
+   "Lhc"
+  ],
+  "module-40": [
+   "自用去广告合集",
+   "Lhc"
+  ],
+  "iringo-weatherkit-us": [
+   "天气 · 美标 AQI（iRingo）",
+   "VirgilClyne"
   ],
   "iringo-weatherkit": [
    " iRingo: 🌤 WeatherKit",
@@ -27,10 +51,6 @@
    "X(Twitter)网页版去广告",
    "奶思"
   ],
-  "module-40": [
-   "自用去广告合集",
-   "#!category=去广告"
-  ],
   "streaming-check": [
    "Streaming Check",
    "blankmagic"
@@ -38,10 +58,6 @@
   "github-private": [
    "GitHub Private",
    "blankmagic"
-  ],
-  "iringo-weatherkit-us": [
-   "天气 · 美标 AQI（iRingo）",
-   "VirgilClyne"
   ],
   "surge-mcp-lan": [
    "Surge MCP LAN",
@@ -70,10 +86,6 @@
   "capture": [
    "Capture",
    "blankmagic"
-  ],
-  "module-36": [
-   "虎扑去广告",
-   "LHC"
   ],
   "quic-allow": [
    "QUIC Allow",
@@ -453,10 +465,6 @@
   ],
   "adultraplus": [
    "[底部]APP启动页去广告ultra+",
-   "Servant9527"
-  ],
-  "vps-traffic": [
-   "VPS流量监控",
    "Servant9527"
   ],
   "youtube-enhance-3": [
@@ -1918,10 +1926,6 @@
   "dualsubs-youtube": [
    "🍿️ DualSubs: ▶️ YouTube",
    "VirgilClyne"
-  ],
-  "bili-checkin": [
-   "B站签到",
-   "zhiaon"
   ],
   "chatgpt-status-panel": [
    "ChatGPT 状态面板",
@@ -4810,10 +4814,6 @@
   "sub-sync": [
    "Sub-Sync 订阅同步",
    "Rabbit-Spec"
-  ],
-  "adblock4limbo": [
-   "毒奶特供(2026年12月01日更新)",
-   "elnfnoosm"
   ],
   "ip-quality": [
    "IP纯净度，AI流媒体解锁",
@@ -10874,6 +10874,25 @@
  },
  "problems": [
   {
+   "slug": "adblock4limbo",
+   "name": "毒奶特供(2027年01月01日更新)",
+   "author": "elnfnoosm",
+   "source": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
+   "sources": [
+    "son"
+   ],
+   "original_errors": [
+    "LOON_URL_HEADER"
+   ],
+   "changes": [
+    "Loon url request-header/response-header -> Surge [Header Rewrite]（1 条）"
+   ],
+   "status": "FIXED",
+   "errors": [],
+   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/adblock4limbo.fixed.sgmodule",
+   "path": "fixed/auto/adblock4limbo.fixed.sgmodule"
+  },
+  {
    "slug": "dns-split-cn",
    "name": "国内外DNS分流",
    "author": "zhiaon",
@@ -11008,25 +11027,6 @@
    "errors": [],
    "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/all-in-one-2-x.fixed.sgmodule",
    "path": "fixed/auto/all-in-one-2-x.fixed.sgmodule"
-  },
-  {
-   "slug": "adblock4limbo",
-   "name": "毒奶特供(2026年12月01日更新)",
-   "author": "elnfnoosm",
-   "source": "https://son.zhiaon.top/m/adblock4limbo.sgmodule",
-   "sources": [
-    "son"
-   ],
-   "original_errors": [
-    "LOON_URL_HEADER"
-   ],
-   "changes": [
-    "Loon url request-header/response-header -> Surge [Header Rewrite]（1 条）"
-   ],
-   "status": "FIXED",
-   "errors": [],
-   "install_url": "https://raw.githubusercontent.com/PurrDuet/Smt/main/fixed/auto/adblock4limbo.fixed.sgmodule",
-   "path": "fixed/auto/adblock4limbo.fixed.sgmodule"
   },
   {
    "slug": "dns-2",
