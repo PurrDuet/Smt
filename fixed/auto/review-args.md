@@ -1,6 +1,6 @@
 # 自动补声明参数复核清单
 
-最近检查：2027-01-01 17:40　｜　下面参数的默认值是自动推断的，装之前请人工确认一遍；确认无误后可以删掉这一行所在的条目。
+最近检查：2027-01-02 17:01　｜　下面参数的默认值是自动推断的，装之前请人工确认一遍；确认无误后可以删掉这一行所在的条目。
 
 | 模块 | 参数 | 推断默认值 | 推断依据 |
 |---|---|---|---|
@@ -38,10 +38,6 @@
 | `neteasecloudmusic` | `PRSCVPT` | `60` | 全大写常量名，推断为数字（秒），取保守值 60 |
 | `neteasecloudmusic` | `PRST` | `60` | 全大写常量名，推断为数字（秒），取保守值 60 |
 | `stream-all` | `UPDATE_INTERVAL` | `60` | 全大写常量名，推断为数字（秒），取保守值 60 |
-| `yisaings__baidupan__baidupan` | `home` | `false` | 无法推断类型，默认 false（关闭最安全），待人工确认 |
-| `yisaings__baidupan__baidupan` | `mine` | `false` | 无法推断类型，默认 false（关闭最安全），待人工确认 |
-| `yisaings__baidupan__baidupan` | `popup` | `false` | 无法推断类型，默认 false（关闭最安全），待人工确认 |
-| `yisaings__baidupan__baidupan` | `splash` | `false` | 无法推断类型，默认 false（关闭最安全），待人工确认 |
 | `youtubead` | `启用调试模式` | `false` | 同名参数在 blockads-2 中的声明 |
 | `youtubead` | `字幕翻译语言` | `off` | 同名参数在 blockads-2 中的声明 |
 | `youtubead` | `屏蔽上传按钮` | `true` | 同名参数在 blockads-2 中的声明 |
